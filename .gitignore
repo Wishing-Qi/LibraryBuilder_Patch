@@ -1,0 +1,13 @@
+# Vendor originals and generated patch artifacts
+backup/
+patched/
+
+# Temporary diagnostic files & test datasheets
+Agents_Temp/
+
+# OS / IDE / logs
+*.log
+*.user
+.vs/
+Thumbs.db
+Desktop.ini
