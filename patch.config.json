@@ -1,0 +1,13 @@
+{
+  "PdfMultiMonitor": true,
+  "PdfRenderAndZoom": true,
+  "PdfAutoTable": true,
+  "PdfUnicodeExtract": true,
+  "GridDoubleBuffer": true,
+  "ScratchPadDeleteCol": true,
+  "ScratchPadHideEmptyPinGroup": false,
+  "TableAutoColumnWidth": true,
+  "FootprintLayout": true,
+  "CanvasDoubleBuffer": true,
+  "Localization": false
+}

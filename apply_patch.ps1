@@ -6,7 +6,7 @@ $ErrorActionPreference = 'Stop'
 
 $patchedDir = Join-Path $PSScriptRoot 'patched'
 $backupDir = Join-Path $PSScriptRoot 'backup'
-$files = @('PD0.dll', 'PDF.dll', 'orcad_librarybuilder.dll', 'orcad_librarybuilder.deps.json')
+$manifestPath = Join-Path $patchedDir 'patch.manifest.json'
 $backupFiles = @('PDF.dll', 'orcad_librarybuilder.dll', 'orcad_librarybuilder.deps.json')
 
 $running = Get-Process -Name 'orcad_librarybuilder' -ErrorAction SilentlyContinue
@@ -16,6 +16,15 @@ if ($running) {
 
 if (-not (Test-Path $TargetDir -PathType Container)) {
     throw "Target directory not found: $TargetDir"
+}
+
+if (-not (Test-Path $manifestPath -PathType Leaf)) {
+    throw "Patch manifest not found: $manifestPath. Please run build.ps1 first."
+}
+$manifest = Get-Content -Path $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+$files = @($manifest.files)
+if ($files.Count -eq 0) {
+    throw "Patch manifest contains no files to deploy: $manifestPath"
 }
 
 foreach ($f in $files) {
@@ -54,6 +63,15 @@ foreach ($f in $files) {
         throw "SHA-256 mismatch for $f! src=$srcHash dst=$dstHash"
     }
     Write-Output "OK $f ($dstHash)"
+}
+
+foreach ($rm in @($manifest.removeIfAbsent)) {
+    if ([string]::IsNullOrWhiteSpace($rm)) { continue }
+    $rmPath = Join-Path $TargetDir $rm
+    if (Test-Path $rmPath -PathType Leaf) {
+        Remove-Item -Path $rmPath -Force
+        Write-Output "Removed $rm (disabled in patch.config.json)"
+    }
 }
 
 Write-Output "Patch applied successfully to $TargetDir"

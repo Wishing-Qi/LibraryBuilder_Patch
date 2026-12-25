@@ -1,0 +1,5154 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OrCAD Library Builder 25.1\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+"X-OLB-Enabled: true\n"
+"X-OLB-Dump-Missing: false\n"
+
+# ===== MDI Child Window Title Suffixes =====
+
+msgid "[Footprint View]"
+msgstr "[封装视图]"
+
+msgid "[Symbol View]"
+msgstr "[符号视图]"
+
+msgid "[ScratchPad]"
+msgstr "[暂存表]"
+
+msgid "[PDF Extraction]"
+msgstr "[PDF 提取]"
+
+msgid "[Symbol Builder]"
+msgstr "[符号生成器]"
+
+msgid "[Footprint Builder]"
+msgstr "[封装生成器]"
+
+msgid "[Part View]"
+msgstr "[器件视图]"
+
+msgid "[Library Manager]"
+msgstr "[库管理器]"
+
+# ===== Special / Prefixed Strings =====
+
+msgid "! - Option field constructs a suffix for the parent part type"
+msgstr "! - 选项字段用于构造父器件类型后缀"
+
+#: T0x020001C3
+msgid "&Copy"
+msgstr "复制(&C)"
+
+#: T0x020001C3
+msgid "&Data"
+msgstr "数据(&D)"
+
+#: T0x020001C3
+msgid "&Edit"
+msgstr "编辑(&E)"
+
+#: T0x020001C3
+msgid "&File"
+msgstr "文件(&F)"
+
+#: T0x020001C3
+msgid "&Help"
+msgstr "帮助(&H)"
+
+#: T0x020001C3
+msgid "&New"
+msgstr "新建(&N)"
+
+#: T0x020001C3
+msgid "&Open"
+msgstr "打开(&O)"
+
+#: T0x020001C3
+msgid "&Paste"
+msgstr "粘贴(&P)"
+
+#: T0x020001C3
+msgid "&Save"
+msgstr "保存(&S)"
+
+#: T0x020001C3
+msgid "&Settings"
+msgstr "设置(&S)"
+
+#: T0x020001C3
+msgid "&Tools"
+msgstr "工具(&T)"
+
+#: T0x020001C3
+msgid "&View"
+msgstr "视图(&V)"
+
+#: T0x020001C3
+msgid "&Window"
+msgstr "窗口(&W)"
+
+#: T0x020001C3
+msgid "C&ut"
+msgstr "剪切(&U)"
+
+#: T0x020001C3
+msgid "He&lp"
+msgstr "帮助(&L)"
+
+#: T0x0200009F
+msgid "(Body height + Body offset)"
+msgstr "(本体高度 + 本体偏移)"
+
+#: T0x020000AC T0x0200016B
+msgid "(Including all BGA Sections)"
+msgstr "(包含所有 BGA 分区)"
+
+#: T0x02000194
+msgid ".. Allegro Export Extraction Directory does not exists."
+msgstr ".. Allegro 导出提取目录不存在。"
+
+#: T0x02000194 T0x0200025B
+msgid ".. Allegro Export Extration Path is Not Set."
+msgstr ".. 未设置 Allegro 导出提取路径。"
+
+#: T0x0200025B
+msgid ".. Allegro Export Extration does not exists."
+msgstr ".. Allegro 导出提取路径不存在。"
+
+#: T0x0200025B
+msgid ".. Allegro Symbols (DRAW Files)Path is Not Set."
+msgstr ".. 未设置 Allegro 符号（DRAW 文件）路径。"
+
+#: T0x0200025B
+msgid ".. Allegro Symbols Path does not exists."
+msgstr ".. Allegro 符号路径不存在。"
+
+#: T0x0200025B
+msgid ".. Extraction Completed - View Log File for Details"
+msgstr ".. 提取完成 - 查看日志文件了解详情"
+
+#: T0x020001C3
+msgid "1 /1000 MM scaled to MM"
+msgstr "1/1000 mm 缩放为 mm"
+
+#: T0x02000099
+msgid "3 Mark Corner Cut"
+msgstr "3 点切角"
+
+#: T0x02000091
+msgid "3 Mark Corner Cut Out"
+msgstr "3 点切角挖空"
+
+#: T0x0200001D
+msgid "3D Step Model Attachment"
+msgstr "3D STEP 模型关联"
+
+#: T0x02000099
+msgid "4 Mark Edge Cut"
+msgstr "4 点切边"
+
+#: T0x02000091
+msgid "4 Mark Edge Cut Out"
+msgstr "4 点切边挖空"
+
+# ===== A =====
+
+#: T0x0200009F
+msgid "A (Body height)"
+msgstr "A (本体高度)"
+
+#: T0x020000A4
+msgid "A backup zip file containing older versions of your part files will be saved in respective folders."
+msgstr "包含旧版器件文件的备份 zip 将保存到各自文件夹中。"
+
+#: T0x02000045
+msgid "A new version of EDABuilder is available!"
+msgstr "发现 EDABuilder 新版本！"
+
+#: T0x02000291
+msgid "A new version of OrCAD LibraryBuilder is available!"
+msgstr "发现 OrCAD Library Builder 新版本！"
+
+#: T0x0200009F
+msgid "A1 (Body offset)"
+msgstr "A1 (本体偏移)"
+
+#: T0x020001C3
+msgid "About"
+msgstr "关于"
+
+#: T0x0200003D
+msgid "About EDABuilder"
+msgstr "关于 EDABuilder"
+
+#: T0x020000A0
+msgid "About OrCAD Library Builder"
+msgstr "关于 OrCAD Library Builder"
+
+#: T0x02000030 T0x020001B0 T0x02000254 T0x0200027B
+msgid "Accept Changes"
+msgstr "接受更改"
+
+#: T0x0200012C
+msgid "Actions"
+msgstr "操作"
+
+#: T0x020000A4
+msgid "Add"
+msgstr "添加"
+
+#: T0x020002B8
+msgid "Add / Edit Text"
+msgstr "添加/编辑文本"
+
+#: T0x020000C4
+msgid "Add /Edit Text"
+msgstr "添加/编辑文本"
+
+#: T0x020001C3
+msgid "Add Footprint"
+msgstr "添加封装"
+
+#: T0x0200021A
+msgid "Add New Library"
+msgstr "添加新库"
+
+#: T0x02000254 T0x0200027B
+msgid "Add PPT Record"
+msgstr "添加 PPT 记录"
+
+#: T0x02000285
+msgid "Add Pin - Variant"
+msgstr "添加引脚 - 变体"
+
+#: T0x02000281
+msgid "Add Pin Variant"
+msgstr "添加引脚变体"
+
+#: T0x020000B4
+msgid "Add Prefix"
+msgstr "添加前缀"
+
+#: T0x020000B4
+msgid "Add Suffix"
+msgstr "添加后缀"
+
+#: T0x02000104
+msgid "Add to Default"
+msgstr "添加到默认"
+
+#: T0x02000030
+msgid "Add/Replace"
+msgstr "添加/替换"
+
+#: T0x020000BF T0x020001E8
+msgid "Adjustment"
+msgstr "调整"
+
+#: T0x0200024C
+msgid "Alias Name"
+msgstr "别名"
+
+#: T0x02000285
+msgid "Align Marked Object / Anchor"
+msgstr "对齐标记对象/锚点"
+
+#: T0x02000285
+msgid "Align Marked Set to Anchor"
+msgstr "将标记集对齐到锚点"
+
+#: T0x02000285
+msgid "Align Selected Set to Anchor"
+msgstr "将选中集对齐到锚点"
+
+#: T0x02000099
+msgid "Align X"
+msgstr "X 轴对齐"
+
+#: T0x02000285
+msgid "Align X Axis"
+msgstr "对齐 X 轴"
+
+#: T0x02000099
+msgid "Align Y"
+msgstr "Y 轴对齐"
+
+#: T0x02000285
+msgid "Align Y Axis"
+msgstr "对齐 Y 轴"
+
+#: T0x02000099
+msgid "Align to Anchor"
+msgstr "对齐到锚点"
+
+#: T0x0200011C
+msgid "All Sections"
+msgstr "所有分段"
+
+#: T0x0200015F
+msgid "Allegro Assy Text Block"
+msgstr "Allegro 装配文本块"
+
+#: T0x0200021A
+msgid "Allegro Configuration"
+msgstr "Allegro 配置"
+
+#: T0x020000B5
+msgid "Allegro DB Extract"
+msgstr "Allegro 数据库提取"
+
+#: T0x0200027B
+msgid "Allegro Design Authoring  Part Tables"
+msgstr "Allegro Design Authoring 器件表"
+
+#: T0x020000B5 T0x020001C6
+msgid "Allegro Design Authoring (Concept)"
+msgstr "Allegro Design Authoring (Concept)"
+
+#: T0x020001C6
+msgid "Allegro Design Authoring (Concept) Reader"
+msgstr "Allegro Design Authoring (Concept) 读取器"
+
+#: T0x020001C3
+msgid "Allegro Design Authoring..."
+msgstr "Allegro Design Authoring..."
+
+#: T0x0200015F
+msgid "Allegro Design Parameter File"
+msgstr "Allegro 设计参数文件"
+
+#: T0x0200021A
+msgid "Allegro Device Path"
+msgstr "Allegro Device 路径"
+
+#: T0x0200001D
+msgid "Allegro Export"
+msgstr "Allegro 导出"
+
+#: T0x02000080
+msgid "Allegro Export Directory"
+msgstr "Allegro 导出目录"
+
+#: T0x0200001D
+msgid "Allegro Export Form"
+msgstr "Allegro 导出窗体"
+
+#: T0x02000080
+msgid "Allegro Export Path"
+msgstr "Allegro 导出路径"
+
+#: T0x0200021A T0x020002BF
+msgid "Allegro Extract Directory"
+msgstr "Allegro 提取目录"
+
+#: T0x0200025B
+msgid "Allegro Extract Form"
+msgstr "Allegro 提取窗体"
+
+#: T0x0200025B
+msgid "Allegro Extract Target Directory"
+msgstr "Allegro 提取目标目录"
+
+#: T0x020000B5
+msgid "Allegro Import"
+msgstr "Allegro 导入"
+
+#: T0x0200021A
+msgid "Allegro Library Project File"
+msgstr "Allegro 库工程文件"
+
+#: T0x02000124
+msgid "Allegro Library Symbol Export Form"
+msgstr "Allegro 库符号导出窗体"
+
+#: T0x020000F1
+msgid "Allegro PAD Symbol Directory"
+msgstr "Allegro 焊盘符号目录"
+
+#: T0x020002BF
+msgid "Allegro PCB Import Form"
+msgstr "Allegro PCB 导入窗体"
+
+#: T0x02000080
+msgid "Allegro Package Symbol Dir."
+msgstr "Allegro 封装符号目录"
+
+#: T0x020000F1
+msgid "Allegro Pad Replace"
+msgstr "Allegro 焊盘替换"
+
+#: T0x0200001D
+msgid "Allegro Pads Directory"
+msgstr "Allegro 焊盘目录"
+
+#: T0x0200021A
+msgid "Allegro Pads Path"
+msgstr "Allegro 焊盘路径"
+
+#: T0x02000080
+msgid "Allegro Pads Symbol Dir."
+msgstr "Allegro 焊盘符号目录"
+
+#: T0x02000080
+msgid "Allegro Part Copy Manager"
+msgstr "Allegro 器件复制管理器"
+
+#: T0x02000030 T0x02000254
+msgid "Allegro Part Table"
+msgstr "Allegro 器件表"
+
+#: T0x02000030
+msgid "Allegro Physical Part Table (PPT)"
+msgstr "Allegro 物理器件表 (PPT)"
+
+#: T0x0200015F
+msgid "Allegro Pin Text Block"
+msgstr "Allegro 引脚文本块"
+
+#: T0x02000124
+msgid "Allegro Project Library"
+msgstr "Allegro 工程库"
+
+#: T0x0200015F
+msgid "Allegro Silk Text Block"
+msgstr "Allegro 丝印文本块"
+
+#: T0x0200001D
+msgid "Allegro Symbols Directory"
+msgstr "Allegro 符号目录"
+
+#: T0x0200021A
+msgid "Allegro Symbols Path"
+msgstr "Allegro 符号路径"
+
+#: T0x020001C3
+msgid "Allegro System Capture..."
+msgstr "Allegro System Capture..."
+
+#: T0x0200015F
+msgid "Allegro User PAD Mask Layers"
+msgstr "Allegro 用户焊盘阻焊层"
+
+#: T0x020000E7 T0x02000246
+msgid "Alpha-Numeric"
+msgstr "字母数字"
+
+#: T0x0200012E
+msgid "Alt Annular Ring"
+msgstr "备用孔环"
+
+#: T0x0200012E
+msgid "Alt Drill Size"
+msgstr "备用钻孔尺寸"
+
+#: T0x020001D5
+msgid "Altera File"
+msgstr "Altera 文件"
+
+#: T0x02000091
+msgid "Anchor Set"
+msgstr "锚点集"
+
+#: T0x02000099
+msgid "Anchor To Green"
+msgstr "锚点移至绿点"
+
+#: T0x02000099
+msgid "Anchor To Red"
+msgstr "锚点移至红点"
+
+#: T0x02000099
+msgid "Anchor and 2 Marks  Arc Cut"
+msgstr "锚点与 2 点圆弧切割"
+
+#: T0x0200017D T0x020001BB T0x0200023B
+msgid "Annotate"
+msgstr "标注"
+
+#: T0x0200017D
+msgid "Annotate Columns"
+msgstr "标注列"
+
+#: T0x0200023B
+msgid "Annotate Columns Which Are Tagged"
+msgstr "标注已标记的列"
+
+#: T0x020001C3
+msgid "Annotate Data to Symbol View"
+msgstr "将数据标注到符号视图"
+
+#: T0x020001DD
+msgid "Annotate Data to Symbol View..."
+msgstr "将数据标注到符号视图..."
+
+#: T0x02000285
+msgid "Annotate Footpint to Symbol"
+msgstr "从封装标注到符号"
+
+#: T0x020001BB
+msgid "Annotate Selected Fields"
+msgstr "标注选中字段"
+
+#: T0x02000285
+msgid "Annotate Symbol to Footprint"
+msgstr "从符号标注到封装"
+
+#: T0x020001C3
+msgid "Annotate to Footprint View"
+msgstr "标注到封装视图"
+
+#: T0x020002B8
+msgid "Annotation -Last Signal Name"
+msgstr "标注 - 上次信号名"
+
+#: T0x0200023B
+msgid "Annotation to SymbolView"
+msgstr "标注到符号视图"
+
+#: T0x0200012E T0x020001FD
+msgid "Annular Ring"
+msgstr "孔环"
+
+#: T0x020002B3
+msgid "Annular Ring Max"
+msgstr "孔环最大值"
+
+#: T0x020002B3
+msgid "Annular Ring Min"
+msgstr "孔环最小值"
+
+#: T0x020002B3
+msgid "Annular Ring Nom"
+msgstr "孔环标称值"
+
+#: T0x02000099 T0x02000285
+msgid "Any"
+msgstr "任意"
+
+#: T0x02000220
+msgid "Any Angle"
+msgstr "任意角度"
+
+#: T0x0200011C
+msgid "Append"
+msgstr "追加"
+
+#: T0x0200002E T0x02000051 T0x02000270 T0x02000281
+msgid "Apply"
+msgstr "应用"
+
+#: T0x0200012C
+msgid "Apply All"
+msgstr "全部应用"
+
+#: T0x020001B8
+msgid "Apply Mapping  to All Selected Pins"
+msgstr "将映射应用到所有选中引脚"
+
+#: T0x020001B8
+msgid "Apply Mapping and Rotation to Pin"
+msgstr "将映射与旋转应用到引脚"
+
+#: T0x020000F1
+msgid "Apply Rotation"
+msgstr "应用旋转"
+
+#: T0x0200012C
+msgid "Apply Selected"
+msgstr "应用选中项"
+
+#: T0x02000099
+msgid "Arc Cut from Anchor (center) and 2 Marks"
+msgstr "以锚点(圆心)与 2 标记点做圆弧切割"
+
+#: T0x02000099
+msgid "Area"
+msgstr "区域"
+
+#: T0x02000099
+msgid "Array Sizes"
+msgstr "阵列尺寸"
+
+#: T0x0200001D
+msgid "As a Mechanical Pad Stack."
+msgstr "作为机械焊盘堆栈。"
+
+#: T0x0200001D
+msgid "As a Shape - Do not create a Pad Stack."
+msgstr "作为形状 - 不创建焊盘堆栈。"
+
+#: T0x0200001D
+msgid "As a Shape - do not create Pad Stack."
+msgstr "作为形状 - 不创建焊盘堆栈。"
+
+#: T0x02000115
+msgid "Assemble Symbol Fractures"
+msgstr "组合多部分符号"
+
+#: T0x02000244
+msgid "Assign"
+msgstr "分配"
+
+#: T0x020001B0
+msgid "Assign  Pin Numbers"
+msgstr "分配引脚编号"
+
+#: T0x020001C3
+msgid "Assign Bottom"
+msgstr "分配到底部"
+
+#: T0x020001C3
+msgid "Assign Left"
+msgstr "分配到左侧"
+
+#: T0x02000244
+msgid "Assign Pins By Rules"
+msgstr "按规则分配引脚"
+
+#: T0x02000244
+msgid "Assign Pins by Bank (FPGA's)."
+msgstr "按 Bank 分配引脚 (FPGA)。"
+
+#: T0x02000244
+msgid "Assign Power/Ground/NC to Last Section."
+msgstr "将电源/地/NC 分配到最后分区。"
+
+#: T0x020001C3
+msgid "Assign Right"
+msgstr "分配到右侧"
+
+#: T0x020001C3
+msgid "Assign Top"
+msgstr "分配到顶部"
+
+#: T0x0200022B
+msgid "Assign pin to the left side of the graphic"
+msgstr "将引脚分配到图形左侧"
+
+#: T0x0200022B
+msgid "Assign pins to the bottom side of the graphic"
+msgstr "将引脚分配到图形底部"
+
+#: T0x0200022B
+msgid "Assign pins to the right side of the graphic"
+msgstr "将引脚分配到图形右侧"
+
+#: T0x0200022B
+msgid "Assign pins to the top side of the graphic"
+msgstr "将引脚分配到图形顶部"
+
+#: T0x020002B8
+msgid "Assign to Bottom"
+msgstr "分配到底部"
+
+#: T0x020002B8
+msgid "Assign to Left"
+msgstr "分配到左侧"
+
+#: T0x020002B8
+msgid "Assign to Right"
+msgstr "分配到右侧"
+
+#: T0x020002B8
+msgid "Assign to Top"
+msgstr "分配到顶部"
+
+#: T0x020001C3
+msgid "Assign to bottom"
+msgstr "分配到底部"
+
+#: T0x020001C3
+msgid "Assign to left"
+msgstr "分配到左侧"
+
+#: T0x020001C3
+msgid "Assign to right"
+msgstr "分配到右侧"
+
+#: T0x020001C3
+msgid "Assign to top"
+msgstr "分配到顶部"
+
+#: T0x0200004B
+msgid "Associative  Editor"
+msgstr "关联编辑器"
+
+#: T0x020000AE T0x02000297
+msgid "Associative Editor"
+msgstr "关联编辑器"
+
+#: T0x0200015F
+msgid "Assy Line Width"
+msgstr "装配层线宽"
+
+#: T0x0200015F
+msgid "Assy Text Height Max"
+msgstr "装配层字高最大值"
+
+#: T0x0200015F
+msgid "Assy Text Height Min"
+msgstr "装配层字高最小值"
+
+#: T0x02000254 T0x0200027B
+msgid "Attach  Current Footprint"
+msgstr "关联当前封装"
+
+#: T0x0200001D
+msgid "Attach Step Model"
+msgstr "关联 STEP 模型"
+
+#: T0x020001D6
+msgid "Attributes"
+msgstr "属性"
+
+#: T0x020001C3 T0x020002B8
+msgid "Auto Assign by Rules"
+msgstr "按规则自动分配"
+
+#: T0x0200022B
+msgid "Auto Assign pins to the graphic"
+msgstr "自动将引脚分配到图形"
+
+#: T0x020001CD
+msgid "Auto Generate Rows and Columns"
+msgstr "自动生成行和列"
+
+#: T0x02000115
+msgid "Automate Assembly"
+msgstr "自动组合"
+
+#: T0x02000115
+msgid "Automate Assembly ( 2005 / HETERO Property  )"
+msgstr "自动组合 (2005 / HETERO 属性)"
+
+# ===== B =====
+
+#: T0x020000AC
+msgid "BGA Map"
+msgstr "BGA 焊球图"
+
+#: T0x0200016B
+msgid "BGA Section Export"
+msgstr "BGA 分区导出"
+
+#: T0x020000AC
+msgid "BGA Section Map"
+msgstr "BGA 分区焊球图"
+
+#: T0x02000246
+msgid "Ball Type"
+msgstr "焊球类型"
+
+#: T0x0200017D T0x020002B8
+msgid "Bank"
+msgstr "Bank"
+
+#: T0x0200001D
+msgid "Batch file Directory"
+msgstr "批处理文件目录"
+
+#: T0x02000244
+msgid "Bidir Pin Assignment"
+msgstr "双向引脚分配"
+
+#: T0x02000099 T0x02000285
+msgid "Blue / Red"
+msgstr "蓝 / 红"
+
+#: T0x02000285
+msgid "Blue To Green"
+msgstr "蓝到绿"
+
+#: T0x02000285
+msgid "Blue To Red"
+msgstr "蓝到红"
+
+#: T0x02000279
+msgid "Body"
+msgstr "本体"
+
+#: T0x0200027C
+msgid "Body Height Min"
+msgstr "本体高度最小值"
+
+#: T0x0200002E
+msgid "Body Only"
+msgstr "仅本体"
+
+#: T0x02000024 T0x0200002C T0x02000034
+msgid "Body Orientation"
+msgstr "本体方向"
+
+#: T0x0200027C
+msgid "Body Property Height"
+msgstr "本体属性字高"
+
+#: T0x0200011E T0x0200015E
+msgid "Body Style"
+msgstr "本体样式"
+
+#: T0x0200027C
+msgid "Body Text Height"
+msgstr "本体文字高度"
+
+#: T0x0200027C
+msgid "Body Width Min"
+msgstr "本体宽度最小值"
+
+#: T0x0200027C
+msgid "Body Width Nom"
+msgstr "本体宽度标称值"
+
+#: T0x0200002E T0x02000285
+msgid "Both"
+msgstr "两者"
+
+#: T0x0200001D T0x02000059 T0x02000080
+msgid "Browse"
+msgstr "浏览"
+
+#: T0x02000104
+msgid "Browse..."
+msgstr "浏览..."
+
+#: T0x02000061
+msgid "Buffer"
+msgstr "缓冲器"
+
+#: T0x02000026
+msgid "Build in Allegro Pad Designer"
+msgstr "在 Allegro Pad Designer 中生成"
+
+#: T0x020000F1
+msgid "By Selected Set"
+msgstr "按选中集合"
+
+# ===== C =====
+
+#: T0x020001C3
+msgid "CSV..."
+msgstr "CSV..."
+
+#: T0x02000285
+msgid "Calc"
+msgstr "计算器"
+
+#: T0x02000099 T0x02000285
+msgid "Calculate"
+msgstr "计算"
+
+#: T0x020001C8
+msgid "Calculate L Value"
+msgstr "计算 L 值"
+
+#: T0x02000281
+msgid "Calculator Pad Stack(s)"
+msgstr "计算器焊盘堆栈"
+
+#: T0x0200015B
+msgid "Calculators"
+msgstr "计算器"
+
+#: T0x02000152
+msgid "Calculators ( Calculators / *.xml )"
+msgstr "计算器 (Calculators / *.xml)"
+
+#: T0x0200003E T0x02000041 T0x02000051
+msgid "Cancel"
+msgstr "取消"
+
+#: T0x02000089 T0x020000A5 T0x020000F1
+msgid "Cancel Form"
+msgstr "取消"
+
+#: T0x020001C3
+msgid "Cascade"
+msgstr "层叠"
+
+#: T0x020001C3
+msgid "Cascade Horizontally"
+msgstr "水平层叠"
+
+#: T0x020001C3
+msgid "Cascade Vertically"
+msgstr "垂直层叠"
+
+#: T0x02000034 T0x020000E7
+msgid "Ch Thermal"
+msgstr "倒角散热焊盘"
+
+#: T0x02000034 T0x0200021E T0x0200022E
+msgid "Ch Thermal (Chamfer)"
+msgstr "散热焊盘 (倒角)"
+
+#: T0x02000064 T0x02000099 T0x020000CF
+msgid "Chamfer"
+msgstr "倒角"
+
+#: T0x020000F9
+msgid "Chamfer Selected Corner(s)"
+msgstr "对选中角倒角"
+
+#: T0x020001C3 T0x020002B8
+msgid "Change CASE"
+msgstr "更改大小写"
+
+#: T0x020001C3 T0x020001DD
+msgid "Change Case"
+msgstr "更改大小写"
+
+#: T0x0200022B
+msgid "Change Negative Logic pin names to your company format"
+msgstr "将低有效引脚名转换为公司规范格式"
+
+#: T0x020001C3
+msgid "Change Pin Function"
+msgstr "更改引脚功能"
+
+#: T0x020002B8
+msgid "Change Pin Function..."
+msgstr "更改引脚功能..."
+
+#: T0x020002B8
+msgid "Change Section..."
+msgstr "更改分区..."
+
+#: T0x02000045 T0x02000291
+msgid "Check For Updates"
+msgstr "检查更新"
+
+#: T0x0200012C
+msgid "Check Form"
+msgstr "检查窗体"
+
+#: T0x020001C3
+msgid "Check Updates..."
+msgstr "检查更新..."
+
+#: T0x0200001D
+msgid "Check to export calculated thermal on thru hole pads."
+msgstr "勾选以导出通孔焊盘的热风焊盘(Flash)。"
+
+#: T0x02000116
+msgid "CheckTo Select"
+msgstr "勾选以选择"
+
+#: T0x0200001C T0x0200003C T0x02000077
+msgid "Circle"
+msgstr "圆形"
+
+#: T0x02000026
+msgid "Circular Stack"
+msgstr "圆形堆栈"
+
+#: T0x020001C3 T0x020001DD T0x020002B8
+msgid "Clear"
+msgstr "清除"
+
+#: T0x020001B0
+msgid "Clear All Numbers"
+msgstr "清除所有编号"
+
+#: T0x02000295
+msgid "Clear Data"
+msgstr "清除数据"
+
+#: T0x020000F1
+msgid "Clear Extracted Pad(s)"
+msgstr "清除已提取焊盘"
+
+#: T0x020001B0
+msgid "Clear Selected Numbers"
+msgstr "清除选中编号"
+
+#: T0x020001DD
+msgid "Clear Symbol Data Before Copy"
+msgstr "复制前清空符号数据"
+
+#: T0x020001B0
+msgid "Click Pin to Sequence"
+msgstr "点击引脚依次编号"
+
+#: T0x02000061
+msgid "Clock"
+msgstr "时钟"
+
+#: T0x02000099
+msgid "ClockWise"
+msgstr "顺时针"
+
+#: T0x0200001D T0x02000045 T0x02000049
+msgid "Close"
+msgstr "关闭"
+
+#: T0x02000080 T0x02000217
+msgid "Close Form"
+msgstr "关闭窗体"
+
+#: T0x020001BF
+msgid "Collapse Courtyard Area"
+msgstr "收紧占位区(Courtyard)"
+
+#: T0x0200002E
+msgid "Color"
+msgstr "颜色"
+
+#: T0x02000030
+msgid "Color Code ( EDA Exports Specific )"
+msgstr "颜色代码 (EDA 导出专用)"
+
+#: T0x02000030
+msgid "Color Codes"
+msgstr "颜色代码"
+
+#: T0x0200016B
+msgid "Column"
+msgstr "列"
+
+#: T0x02000230 T0x02000292
+msgid "Column Offset"
+msgstr "列偏移"
+
+#: T0x020000AC T0x0200016B T0x020001C3
+msgid "Columns"
+msgstr "列"
+
+#: T0x02000041
+msgid "Comma"
+msgstr "逗号"
+
+#: T0x0200021A
+msgid "Common Shared Configuration Settings"
+msgstr "公共共享配置设置"
+
+#: T0x02000285
+msgid "Comp"
+msgstr "元件"
+
+#: T0x0200015F
+msgid "Comp Line Width"
+msgstr "元件外形线宽"
+
+#: T0x02000285
+msgid "CompD"
+msgstr "元件尺寸"
+
+#: T0x0200013A
+msgid "Compare"
+msgstr "比对"
+
+#: T0x02000202
+msgid "Compare From Spread Sheet"
+msgstr "从电子表格比对"
+
+#: T0x020001C3
+msgid "Compare Pin Data"
+msgstr "比对引脚数据"
+
+#: T0x0200013A
+msgid "Compare Symbol View in EDABuilder to Footprint View in the Graphics Window."
+msgstr "将 EDABuilder 中的符号视图与图形窗口中的封装视图进行比对。"
+
+#: T0x0200013A
+msgid "Compare Symbol View in Graphics Window to Footprint View in Graphics Window."
+msgstr "将图形窗口中的符号视图与图形窗口中的封装视图进行比对。"
+
+#: T0x0200013A
+msgid "Compare Symbol View in Graphics Window to the Footprint View in  the EDABuilder Window."
+msgstr "将图形窗口中的符号视图与 EDABuilder 窗口中的封装视图进行比对。"
+
+#: T0x0200013A
+msgid "Compare and Report"
+msgstr "比对并生成报告"
+
+#: T0x02000285
+msgid "Component"
+msgstr "元件"
+
+#: T0x020001C3
+msgid "Concatenate Columns"
+msgstr "合并列"
+
+#: T0x020001DD T0x020002B8
+msgid "Concatenate Columns..."
+msgstr "合并列..."
+
+#: T0x02000051
+msgid "Concatenate Selected Columns"
+msgstr "合并选中列"
+
+#: T0x0200021A
+msgid "Configuration Network Location"
+msgstr "配置网络位置"
+
+#: T0x0200021A
+msgid "Configure"
+msgstr "配置"
+
+#: T0x0200016F
+msgid "Configure Licensing"
+msgstr "配置许可证"
+
+#: T0x0200021A
+msgid "Configure OrCAD Capture HookUp Scripts"
+msgstr "配置 OrCAD Capture 挂载脚本"
+
+#: T0x020001C3 T0x0200024C
+msgid "Configure Symbol Sections"
+msgstr "配置符号分区"
+
+#: T0x020002B8
+msgid "Configure Symbol Sections..."
+msgstr "配置符号分区..."
+
+#: T0x0200021A
+msgid "Confure Allegro Post Processing Skill Routine(s)"
+msgstr "配置 Allegro 后处理 SKILL 例程"
+
+#: T0x0200015B
+msgid "Connectors"
+msgstr "连接器"
+
+#: T0x0200009C T0x020000F3 T0x020001B2
+msgid "Continue"
+msgstr "继续"
+
+#: T0x020001C3
+msgid "Convert Units"
+msgstr "单位转换"
+
+#: T0x02000285
+msgid "Coordinate"
+msgstr "坐标"
+
+#: T0x020001C3 T0x020001DD T0x020002B8
+msgid "Copy"
+msgstr "复制"
+
+#: T0x020001C3 T0x020001DD
+msgid "Copy Data to Symbol View"
+msgstr "复制数据到符号视图"
+
+#: T0x020001DD
+msgid "Copy Data to SymbolView"
+msgstr "复制数据到符号视图"
+
+#: T0x020001DD
+msgid "Copy and Continue"
+msgstr "复制并继续"
+
+#: T0x020001DD
+msgid "Copy and Switch to Symbol View"
+msgstr "复制并切换到符号视图"
+
+#: T0x0200016B
+msgid "Copy this section starting from"
+msgstr "复制此分区，起始于"
+
+#: T0x02000080
+msgid "Copy to Library (Checked Items)"
+msgstr "复制到库(勾选项)"
+
+#: T0x02000099
+msgid "Corner Cut"
+msgstr "切角"
+
+#: T0x02000064 T0x020000CF T0x02000109
+msgid "Corner Radius"
+msgstr "圆角半径"
+
+#: T0x02000233
+msgid "Could not open the PDF"
+msgstr "无法打开 PDF"
+
+#: T0x02000099
+msgid "Counter ClockWise"
+msgstr "逆时针"
+
+#: T0x0200015F
+msgid "Court Line Width"
+msgstr "占位框(Courtyard)线宽"
+
+#: T0x0200001C T0x02000077 T0x02000134
+msgid "Courtyard Excess"
+msgstr "占位区外扩"
+
+#: T0x02000064 T0x0200018F T0x020002B3 T0x020002BA
+msgid "Courtyard Excess Max"
+msgstr "占位区外扩最大值"
+
+#: T0x02000064 T0x0200018F T0x020002B3 T0x020002BA
+msgid "Courtyard Excess Min"
+msgstr "占位区外扩最小值"
+
+#: T0x02000064 T0x020000BF T0x02000127
+msgid "Courtyard Excess Nom"
+msgstr "占位区外扩标称值"
+
+#: T0x020000CF T0x02000196 T0x020001F0
+msgid "Courtyard Excess User"
+msgstr "占位区外扩自定义值"
+
+#: T0x020001BF
+msgid "Courtyard Is Comp Body"
+msgstr "以元件本体作为占位区"
+
+#: T0x0200001D
+msgid "Create Batch file on Export"
+msgstr "导出时创建批处理文件"
+
+#: T0x0200022B
+msgid "Create Graphic and Report"
+msgstr "生成图形与报告"
+
+#: T0x020000C4
+msgid "Create New"
+msgstr "新建"
+
+#: T0x02000174
+msgid "Create New Footprint"
+msgstr "新建封装"
+
+#: T0x02000174
+msgid "Create New Project"
+msgstr "新建工程"
+
+#: T0x02000174
+msgid "Create New Symbol"
+msgstr "新建符号"
+
+#: T0x020001C3
+msgid "Create section"
+msgstr "创建分区"
+
+#: T0x0200029E
+msgid "Crop Form"
+msgstr "裁剪窗体"
+
+#: T0x0200029E
+msgid "Crop the Selected Objects"
+msgstr "裁剪选中对象"
+
+#: T0x020002B8
+msgid "Crossprobe to Footprint"
+msgstr "交叉定位到封装"
+
+#: T0x02000285
+msgid "Crossprobe to Symbol"
+msgstr "交叉定位到符号"
+
+#: T0x0200012C
+msgid "Current Value"
+msgstr "当前值"
+
+#: T0x0200002E
+msgid "Current:"
+msgstr "当前："
+
+#: T0x020001C3 T0x020001DD T0x020002B8
+msgid "Cut"
+msgstr "剪切"
+
+#: T0x020000B5 T0x020002B8
+msgid "Cut Out"
+msgstr "挖空"
+
+# ===== D =====
+
+#: T0x02000034 T0x020000E7 T0x0200021E
+msgid "D-Shape"
+msgstr "D 形"
+
+#: T0x02000285
+msgid "DRC Check"
+msgstr "DRC 检查"
+
+#: T0x02000204
+msgid "DRC Check Form"
+msgstr "DRC 检查窗体"
+
+#: T0x02000204
+msgid "DRC Settings"
+msgstr "DRC 设置"
+
+#: T0x02000285
+msgid "DRC's"
+msgstr "DRC"
+
+#: T0x02000099 T0x02000220
+msgid "DX / DY"
+msgstr "DX / DY"
+
+#: T0x020000A5
+msgid "DX Designer Symbol  Reader"
+msgstr "DxDesigner 符号读取器"
+
+#: T0x02000285
+msgid "DX/DY Move"
+msgstr "DX/DY 移动"
+
+#: T0x020000B5
+msgid "DXF 2D Drawing Format"
+msgstr "DXF 2D 图纸格式"
+
+#: T0x0200021A
+msgid "Data Base Configuration Table"
+msgstr "数据库配置表"
+
+#: T0x020000B5 T0x020002C6
+msgid "Data Compare / Report"
+msgstr "数据比对 / 报告"
+
+#: T0x020000B5
+msgid "Data Mapping"
+msgstr "数据映射"
+
+#: T0x02000295
+msgid "Data Preview"
+msgstr "数据预览"
+
+#: T0x020000B5 T0x020002C6
+msgid "Database Imports"
+msgstr "数据库导入"
+
+#: T0x02000024 T0x0200002C T0x02000034
+msgid "Default"
+msgstr "默认"
+
+#: T0x0200021A
+msgid "Default Settings"
+msgstr "默认设置"
+
+#: T0x0200021A
+msgid "Default Style"
+msgstr "默认样式"
+
+#: T0x02000059 T0x020000BC T0x02000124 T0x020002AE
+msgid "Defaults / Setup"
+msgstr "默认值 / 设置"
+
+#: T0x020000AC
+msgid "Define Boundary"
+msgstr "定义边界"
+
+#: T0x02000099
+msgid "Define New Pad Stack Variance"
+msgstr "定义新焊盘堆栈变体"
+
+#: T0x020001CD
+msgid "Define Rows and Columns Manually"
+msgstr "手动定义行和列"
+
+#: T0x020001C3 T0x020001CD T0x02000295
+msgid "Define Table"
+msgstr "定义表格"
+
+#: T0x02000099
+msgid "Degrees"
+msgstr "角度(°)"
+
+#: T0x020000F9
+msgid "Degrees for each bevel"
+msgstr "每个斜角的角度"
+
+#: T0x02000030 T0x020000B5 T0x020000C4 T0x020001C3 T0x02000285
+msgid "Delete"
+msgstr "删除"
+
+#: T0x020001DD T0x020002B8
+msgid "Delete All"
+msgstr "全部删除"
+
+#: T0x020001D6
+msgid "Delete Checked"
+msgstr "删除勾选项"
+
+#: T0x020001C3 T0x020001DD
+msgid "Delete Column"
+msgstr "删除列"
+
+#: T0x02000254 T0x0200027B
+msgid "Delete PPT Record"
+msgstr "删除 PPT 记录"
+
+#: T0x02000030 T0x02000254 T0x0200027B
+msgid "Delete Property"
+msgstr "删除属性"
+
+#: T0x020001C3 T0x020001DD T0x020002B8
+msgid "Delete Row(s)"
+msgstr "删除行"
+
+#: T0x020001C3 T0x02000295
+msgid "Delete Row/Column Divider"
+msgstr "删除行/列分割线"
+
+#: T0x02000285
+msgid "Delete Selected"
+msgstr "删除选中项"
+
+#: T0x020000B5 T0x020002B8
+msgid "Delete Shapes"
+msgstr "删除形状"
+
+#: T0x0200022B
+msgid "Delete added lines (if needed)"
+msgstr "删除已添加的分割线(如需)"
+
+#: T0x02000099
+msgid "Delta from Corner"
+msgstr "距角点偏移"
+
+#: T0x02000285
+msgid "Density"
+msgstr "密度等级"
+
+#: T0x0200010D
+msgid "Design View / Capture Input  Form"
+msgstr "Design View / Capture 输入窗体"
+
+#: T0x020000B5
+msgid "Design View / Design Capture"
+msgstr "Design View / Design Capture"
+
+#: T0x0200010D
+msgid "Design View / Design  Capture  Reader"
+msgstr "Design View / Design Capture 读取器"
+
+#: T0x0200012C
+msgid "Details"
+msgstr "详情"
+
+#: T0x0200010C
+msgid "Detected libraries created from older software version"
+msgstr "检测到由旧版本软件创建的库"
+
+#: T0x02000064 T0x020000BF T0x020000CF
+msgid "Dfa Bound Top Excess"
+msgstr "DFA 顶层边界外扩"
+
+#: T0x0200017D
+msgid "Diff Pair-P"
+msgstr "差分对-P"
+
+#: T0x02000285
+msgid "Dimen1"
+msgstr "尺寸1"
+
+#: T0x02000285
+msgid "Dimen2"
+msgstr "尺寸2"
+
+#: T0x020000B5
+msgid "Dimension Calculator"
+msgstr "尺寸计算器"
+
+#: T0x020002B8
+msgid "Dimensions"
+msgstr "尺寸"
+
+#: T0x0200017D T0x020002B8
+msgid "Direction"
+msgstr "方向"
+
+#: T0x0200023B
+msgid "Direction / Pin Type / Pin Group / Pin Text Annotation using the Pin Name as the anchor."
+msgstr "以引脚名为锚点标注方向 / 引脚类型 / 引脚组 / 引脚文本。"
+
+#: T0x02000080
+msgid "Directory Working Parts"
+msgstr "工作器件目录"
+
+#: T0x0200025B
+msgid "Directory of Allegro Draw Files"
+msgstr "Allegro Draw 文件目录"
+
+#: T0x02000114 T0x0200029F
+msgid "Display"
+msgstr "显示"
+
+#: T0x020001D7
+msgid "Display Pad Origin Markers"
+msgstr "显示焊盘原点标记"
+
+#: T0x020001D7
+msgid "Display Pin Origin Markers"
+msgstr "显示引脚原点标记"
+
+#: T0x02000285
+msgid "Display Preferences"
+msgstr "显示首选项"
+
+#: T0x02000176 T0x0200023D
+msgid "Display Report"
+msgstr "显示报告"
+
+#: T0x020001C3 T0x02000295
+msgid "Divide Columns"
+msgstr "分割列"
+
+#: T0x020001C3 T0x02000295
+msgid "Divide Rows"
+msgstr "分割行"
+
+#: T0x02000051
+msgid "Do Not Append Duplicated Column Names"
+msgstr "不追加重复列名"
+
+#: T0x02000059 T0x02000124
+msgid "Do Not Export Properties with No Value - Issue Warning in Log File"
+msgstr "不导出空值属性 - 在日志中发出警告"
+
+#: T0x0200015F
+msgid "Do Not Export Silkscreen"
+msgstr "不导出丝印层"
+
+#: T0x0200021A
+msgid "Do not allow LibraryBuilder to access web"
+msgstr "禁止 Library Builder 访问网络"
+
+#: T0x02000039
+msgid "Do not show me this warning again"
+msgstr "不再显示此警告"
+
+#: T0x0200010C
+msgid "Do you want to migrate your old libraries now?"
+msgstr "是否立即迁移旧版库？"
+
+#: T0x02000099 T0x020000B5 T0x02000176
+msgid "Done"
+msgstr "完成"
+
+#: T0x020002B8
+msgid "Down"
+msgstr "下移"
+
+#: T0x02000237 T0x02000299
+msgid "Download"
+msgstr "下载"
+
+#: T0x02000285
+msgid "Drafting"
+msgstr "绘图"
+
+#: T0x020002B8
+msgid "Draw Path"
+msgstr "绘制路径"
+
+#: T0x020000B5 T0x020002B8
+msgid "Draw Text Label"
+msgstr "绘制文本标签"
+
+#: T0x0200012E T0x020001FD
+msgid "Drill Size"
+msgstr "钻孔尺寸"
+
+#: T0x020002B3
+msgid "Drill Size Max"
+msgstr "钻孔尺寸最大值"
+
+#: T0x020002B3
+msgid "Drill Size Min"
+msgstr "钻孔尺寸最小值"
+
+#: T0x020002B3
+msgid "Drill Size Nom"
+msgstr "钻孔尺寸标称值"
+
+#: T0x020000B5 T0x0200021A
+msgid "DxDesigner"
+msgstr "DxDesigner"
+
+#: T0x02000059
+msgid "DxDesigner Export Form"
+msgstr "DxDesigner 导出窗体"
+
+#: T0x020000A5
+msgid "DxDesigner Import Symbols Form"
+msgstr "DxDesigner 导入符号窗体"
+
+#: T0x020001C3
+msgid "DxDesigner Symbols..."
+msgstr "DxDesigner 符号..."
+
+# ===== E =====
+
+#: T0x020000F3
+msgid "EDA Builder Configurator"
+msgstr "EDABuilder 配置器"
+
+#: T0x020000F1
+msgid "EDA Tool Pad Stack Replacement"
+msgstr "EDA 工具焊盘堆栈替换"
+
+#: T0x020001C3
+msgid "EDA Vendor Imports..."
+msgstr "EDA 厂商库导入..."
+
+#: T0x02000045 T0x020001C3 T0x02000237
+msgid "EDABuilder"
+msgstr "EDABuilder"
+
+#: T0x020000B0 T0x0200016F
+msgid "EDABuilder License Status"
+msgstr "EDABuilder 许可证状态"
+
+#: T0x020000B5
+msgid "EDABuilder Spread Sheet"
+msgstr "EDABuilder 电子表格"
+
+#: T0x020001C3
+msgid "Edit Graphics"
+msgstr "编辑图形"
+
+#: T0x020001C3 T0x020002B8
+msgid "Edit Symbol Graphics"
+msgstr "编辑符号图形"
+
+#: T0x020002B8
+msgid "Edit Symbol Properties..."
+msgstr "编辑符号属性..."
+
+#: T0x020001C3
+msgid "Edit Symbol Table"
+msgstr "编辑符号表"
+
+#: T0x020002B8
+msgid "Edit Table Data"
+msgstr "编辑表格数据"
+
+#: T0x02000099
+msgid "Editor"
+msgstr "编辑器"
+
+#: T0x0200001D
+msgid "Electrical Pad Stack"
+msgstr "电气焊盘堆栈"
+
+#: T0x0200021A
+msgid "Enable Pad to Max Terminal check"
+msgstr "启用焊盘与最大引脚尺寸检查"
+
+#: T0x020000B4
+msgid "End"
+msgstr "结束"
+
+#: T0x02000114
+msgid "Exclude"
+msgstr "排除"
+
+#: T0x020001C3 T0x02000295
+msgid "Exclude Row"
+msgstr "排除行"
+
+#: T0x020001C3
+msgid "Exclude Watermark"
+msgstr "排除水印"
+
+#: T0x0200022B
+msgid "Exclude a row from extraction"
+msgstr "从提取结果中排除某一行"
+
+#: T0x0200009C
+msgid "Existing Files in Library"
+msgstr "库中已存在的文件"
+
+#: T0x020000B0 T0x020001C3
+msgid "Exit"
+msgstr "退出"
+
+#: T0x0200002E
+msgid "Expand"
+msgstr "展开"
+
+#: T0x0200001D T0x02000059 T0x020000BC T0x02000124
+msgid "Export"
+msgstr "导出"
+
+#: T0x02000059
+msgid "Export Allegro Device File"
+msgstr "导出 Allegro Device 文件"
+
+#: T0x02000059 T0x020000BC T0x02000124
+msgid "Export Body Paths as Thick Line Width"
+msgstr "以粗线宽导出本体轮廓路径"
+
+#: T0x0200001D
+msgid "Export Component Layer"
+msgstr "导出元件层"
+
+#: T0x02000124
+msgid "Export Directory"
+msgstr "导出目录"
+
+#: T0x02000059
+msgid "Export Expediton HKP File"
+msgstr "导出 Expedition HKP 文件"
+
+#: T0x0200001D
+msgid "Export Fudicials as Pad Stack."
+msgstr "将基准点(Fiducial)导出为焊盘堆栈。"
+
+#: T0x0200001D T0x02000217
+msgid "Export Options"
+msgstr "导出选项"
+
+#: T0x02000059
+msgid "Export PADS Layout Part Type"
+msgstr "导出 PADS Layout 器件类型"
+
+#: T0x020000BC
+msgid "Export Properties with No Value as Not Visible"
+msgstr "将空值属性导出为不可见"
+
+#: T0x02000124
+msgid "Export Schematic Pages to Name"
+msgstr "导出原理图页名称"
+
+#: T0x0200022B
+msgid "Export Symbol"
+msgstr "导出符号"
+
+#: T0x02000124
+msgid "Export to"
+msgstr "导出到"
+
+#: T0x020000B5
+msgid "Exports"
+msgstr "导出"
+
+#: T0x020001C3 T0x02000295
+msgid "Extract"
+msgstr "提取"
+
+#: T0x020000F1
+msgid "Extract Allegro Pad(s)"
+msgstr "提取 Allegro 焊盘"
+
+#: T0x020001C3 T0x0200022B T0x02000295
+msgid "Extract Data"
+msgstr "提取数据"
+
+#: T0x020001D6
+msgid "Extract Symbol Form"
+msgstr "提取符号窗体"
+
+#: T0x02000295
+msgid "Extract and Continue Selection"
+msgstr "提取并继续框选"
+
+#: T0x02000295
+msgid "Extract and Switch to ScratchPad"
+msgstr "提取并切换到暂存表"
+
+#: T0x020000F1
+msgid "Extraction Target Directory ( To )"
+msgstr "提取目标目录 (To)"
+
+# ===== F =====
+
+#: T0x020002B8
+msgid "FPGA Bank"
+msgstr "FPGA Bank"
+
+#: T0x020001C3
+msgid "FPGA Compiler Report"
+msgstr "FPGA 编译报告"
+
+#: T0x020001D5
+msgid "FPGA File Type Selection"
+msgstr "FPGA 文件类型选择"
+
+#: T0x0200023B
+msgid "FPGA Revised Signal Annotation using the Pin Number as the anchor"
+msgstr "以引脚号为锚点执行 FPGA 修订信号标注"
+
+#: T0x020002B8
+msgid "FPGA Standard"
+msgstr "FPGA 电平标准"
+
+#: T0x020001E5
+msgid "FPGASymbolAnnotateForm"
+msgstr "FPGA 符号标注窗体"
+
+#: T0x0200012E
+msgid "Fab Allowance"
+msgstr "制造余量"
+
+#: T0x020002B3
+msgid "Fab Allowance Max"
+msgstr "制造余量最大值"
+
+#: T0x020002B3
+msgid "Fab Allowance Min"
+msgstr "制造余量最小值"
+
+#: T0x020002B3
+msgid "Fab Allowance Nom"
+msgstr "制造余量标称值"
+
+#: T0x02000064 T0x020000BF T0x0200018F T0x020001E8
+msgid "Fabrication Tol"
+msgstr "制造公差"
+
+#: T0x02000233
+msgid "Failed to Open PDF"
+msgstr "打开 PDF 失败"
+
+#: T0x02000233
+msgid "Failed to download the PDF"
+msgstr "下载 PDF 失败"
+
+#: T0x02000024 T0x0200002C T0x02000034
+msgid "Family"
+msgstr "封装系列"
+
+#: T0x020001BF
+msgid "Fid KeepOut Size"
+msgstr "基准点禁布区尺寸"
+
+#: T0x020001BF
+msgid "Fid Land Size"
+msgstr "基准点焊盘尺寸"
+
+#: T0x020001BF
+msgid "Fid Mask Size"
+msgstr "基准点阻焊尺寸"
+
+#: T0x020001BF
+msgid "Fid Shape"
+msgstr "基准点形状"
+
+#: T0x020000EF T0x020000FF T0x02000246
+msgid "Fiducial"
+msgstr "基准点(Fiducial)"
+
+#: T0x020000B5 T0x020002C6
+msgid "File"
+msgstr "文件"
+
+#: T0x020000B4
+msgid "Fill"
+msgstr "填充"
+
+#: T0x020001C3 T0x020001DD T0x020002B8
+msgid "Fill..."
+msgstr "填充..."
+
+#: T0x0200018D
+msgid "Filter +"
+msgstr "筛选 +"
+
+#: T0x0200018D
+msgid "Filter -"
+msgstr "筛选 -"
+
+#: T0x020000F1
+msgid "Filter - * is wildcard"
+msgstr "筛选 - * 为通配符"
+
+#: T0x02000049 T0x020001C3 T0x0200029D
+msgid "Find"
+msgstr "查找"
+
+#: T0x020001C3 T0x0200029D
+msgid "Find / Replace"
+msgstr "查找 / 替换"
+
+#: T0x020001DD T0x020002B8
+msgid "Find / Replace..."
+msgstr "查找 / 替换..."
+
+#: T0x02000049 T0x0200029D
+msgid "Find Next"
+msgstr "查找下一个"
+
+#: T0x02000049 T0x0200029D
+msgid "Find Previous"
+msgstr "查找上一个"
+
+#: T0x0200022B
+msgid "Finish format and copy data to symbol view"
+msgstr "完成整理并将数据复制到符号视图"
+
+#: T0x02000295
+msgid "Flip Rows with Cols"
+msgstr "行列转置"
+
+#: T0x02000030 T0x020000C4 T0x02000254
+msgid "Font"
+msgstr "字体"
+
+#: T0x020001C3 T0x0200020B T0x02000254 T0x0200027B
+msgid "Footprint"
+msgstr "封装"
+
+#: T0x02000237 T0x02000299
+msgid "Footprint Builder"
+msgstr "封装生成器"
+
+#: T0x0200021A
+msgid "Footprint Column Name"
+msgstr "封装列名"
+
+#: T0x02000285
+msgid "Footprint View"
+msgstr "封装视图"
+
+#: T0x020001BB
+msgid "Footprint to Symbol Annotation"
+msgstr "封装到符号标注"
+
+#: T0x02000285
+msgid "Footprint to Symbol Compare"
+msgstr "封装与符号比对"
+
+#: T0x020001C3
+msgid "Footprint..."
+msgstr "封装..."
+
+#: T0x02000104
+msgid "Footprints"
+msgstr "封装"
+
+#: T0x0200022B
+msgid "Format extracted data using ScratchPad"
+msgstr "使用暂存表整理提取的数据"
+
+#: T0x02000089 T0x020000F1
+msgid "From"
+msgstr "源"
+
+#: T0x02000285
+msgid "Front View"
+msgstr "正视图"
+
+#: T0x02000099
+msgid "Full"
+msgstr "全视图"
+
+#: T0x02000099 T0x020000B5 T0x02000285
+msgid "Full View"
+msgstr "全视图"
+
+# ===== G =====
+
+#: T0x0200003E T0x02000099 T0x020001CD T0x02000285 T0x02000297
+msgid "Generate"
+msgstr "生成"
+
+#: T0x0200021A
+msgid "Generate Allegro Device file on DxDesigner Export"
+msgstr "在 DxDesigner 导出时生成 Allegro Device 文件"
+
+#: T0x020001B8
+msgid "Generated Pads"
+msgstr "已生成焊盘"
+
+#: T0x02000045
+msgid "Get Latest Version"
+msgstr "获取最新版本"
+
+#: T0x020000F1
+msgid "Global replacement"
+msgstr "全局替换"
+
+#: T0x020000A9 T0x02000111 T0x0200020B T0x0200022B
+msgid "Go"
+msgstr "执行"
+
+#: T0x020001C3
+msgid "Goto page"
+msgstr "跳转页面"
+
+#: T0x02000176 T0x02000285
+msgid "Graphical Find"
+msgstr "图形查找"
+
+#: T0x0200023D T0x02000285
+msgid "Graphical Report"
+msgstr "图形报告"
+
+#: T0x02000030
+msgid "Graphics"
+msgstr "图形"
+
+#: T0x02000099
+msgid "Green / Yellow"
+msgstr "绿 / 黄"
+
+#: T0x02000099 T0x020000B5 T0x020001C3 T0x02000279
+msgid "Grid"
+msgstr "网格"
+
+#: T0x02000279
+msgid "Grid Form"
+msgstr "网格设置窗体"
+
+#: T0x02000279
+msgid "Grid is Visible"
+msgstr "显示网格"
+
+#: T0x02000244
+msgid "Ground Pins"
+msgstr "地引脚"
+
+#: T0x02000220
+msgid "Group Rotate"
+msgstr "成组旋转"
+
+#: T0x02000099 T0x02000285
+msgid "Group Rotate 90"
+msgstr "成组旋转 90°"
+
+#: T0x020001C3 T0x02000295
+msgid "Group Rows"
+msgstr "行分组"
+
+#: T0x02000220
+msgid "Group Select"
+msgstr "框选"
+
+#: T0x0200022B
+msgid "Group rows for data belong to the same bank"
+msgstr "将属于同一 Bank 的数据行合并分组"
+
+# ===== H =====
+
+#: T0x020000E7
+msgid "H Max"
+msgstr "H 最大值"
+
+#: T0x02000064 T0x0200018F T0x020002BA
+msgid "Heel Max"
+msgstr "内伸(Heel)最大值"
+
+#: T0x02000064 T0x0200018F T0x020002BA
+msgid "Heel Min"
+msgstr "内伸(Heel)最小值"
+
+#: T0x02000064 T0x0200018F T0x020002BA
+msgid "Heel Nom"
+msgstr "内伸(Heel)标称值"
+
+#: T0x020000CF T0x02000135 T0x02000196
+msgid "Heel User"
+msgstr "内伸(Heel)自定义值"
+
+#: T0x02000030 T0x020000C4 T0x020001C3 T0x02000254
+msgid "Height"
+msgstr "高度"
+
+#: T0x02000039 T0x0200016F
+msgid "Help"
+msgstr "帮助"
+
+#: T0x0200021A
+msgid "Help ( Academy Directory )"
+msgstr "帮助 (学院目录)"
+
+#: T0x02000039
+msgid "HelpMessage"
+msgstr "帮助信息"
+
+#: T0x020000C4
+msgid "Hide All Labels"
+msgstr "隐藏所有标签"
+
+#: T0x020000C4
+msgid "Hide Label"
+msgstr "隐藏标签"
+
+#: T0x02000270
+msgid "Hole Calculator"
+msgstr "孔径计算器"
+
+#: T0x0200012E
+msgid "Hole Over Lead"
+msgstr "孔径与引脚余量"
+
+#: T0x020002B3
+msgid "Hole Over Lead Max"
+msgstr "孔径与引脚余量最大值"
+
+#: T0x020002B3
+msgid "Hole Over Lead Min"
+msgstr "孔径与引脚余量最小值"
+
+#: T0x020002B3
+msgid "Hole Over Lead Nom"
+msgstr "孔径与引脚余量标称值"
+
+#: T0x02000285
+msgid "Horiz"
+msgstr "水平"
+
+#: T0x02000099 T0x02000220
+msgid "Horizontal"
+msgstr "水平"
+
+# ===== I =====
+
+#: T0x02000115
+msgid "Identify Fractured Symbols"
+msgstr "识别多部分符号"
+
+#: T0x02000285
+msgid "Identify Layer(s)"
+msgstr "识别图层"
+
+#: T0x02000099 T0x020001B8 T0x02000285
+msgid "Identify Selected"
+msgstr "识别选中项"
+
+#: T0x020000B5 T0x02000285
+msgid "Identify Selected Objects"
+msgstr "识别选中对象"
+
+#: T0x02000124
+msgid "Ignore PN (Pin Number Location) on Export"
+msgstr "导出时忽略 PN（引脚号位置）"
+
+#: T0x020001C3
+msgid "Import"
+msgstr "导入"
+
+#: T0x02000099
+msgid "In"
+msgstr "放大"
+
+#: T0x020001C3
+msgid "Inches to MILS"
+msgstr "英寸转 mil"
+
+#: T0x020001C3
+msgid "Inches to MM"
+msgstr "英寸转 mm"
+
+#: T0x0200001C
+msgid "Include Flange"
+msgstr "包含法兰"
+
+#: T0x020000B5 T0x02000285
+msgid "Info"
+msgstr "信息"
+
+#: T0x020000B5 T0x02000285
+msgid "Information / Reports"
+msgstr "信息 / 报告"
+
+#: T0x02000030 T0x02000254 T0x0200027B
+msgid "Injected Attributes (Right Side)"
+msgstr "注入属性 (右侧)"
+
+#: T0x02000244
+msgid "Input Pin Assignment"
+msgstr "输入引脚分配"
+
+#: T0x0200011C
+msgid "Insert in"
+msgstr "插入到"
+
+#: T0x02000115
+msgid "Interactive Assembly   (2007+ No HETERO Property)"
+msgstr "交互式组合 (2007+ 无 HETERO 属性)"
+
+#: T0x02000061
+msgid "Invisible"
+msgstr "不可见"
+
+#: T0x02000061 T0x02000099 T0x020000F9 T0x02000204
+msgid "Invoke"
+msgstr "执行"
+
+#: T0x020000BC
+msgid "Invoke Capture"
+msgstr "启动 Capture"
+
+#: T0x0200013A T0x02000202
+msgid "Invoke Compare"
+msgstr "执行比对"
+
+#: T0x02000059
+msgid "Invoke DxDesigner"
+msgstr "启动 DxDesigner"
+
+#: T0x020001D6
+msgid "Invoke Extraction"
+msgstr "执行提取"
+
+#: T0x020002BF
+msgid "Invoke Import"
+msgstr "执行导入"
+
+#: T0x02000124
+msgid "Invoke Library Explorer"
+msgstr "启动库浏览器"
+
+#: T0x020002AE
+msgid "Invoke PADS Logic"
+msgstr "启动 PADS Logic"
+
+#: T0x020001C6
+msgid "Invoke Reader"
+msgstr "启动读取器"
+
+#: T0x0200013A
+msgid "Invoke Report"
+msgstr "生成报告"
+
+# ===== J =====
+
+#: T0x02000030 T0x02000254 T0x0200027B
+msgid "Justify"
+msgstr "对齐方式"
+
+# ===== K =====
+
+#: T0x0200009F
+msgid "K Width (Body offset taper)"
+msgstr "K 宽度 (本体偏移锥度)"
+
+#: T0x02000244
+msgid "Keep Bus Pins as a Group"
+msgstr "保持总线引脚成组"
+
+#: T0x02000223
+msgid "Keep D and E in Sync"
+msgstr "保持 D 和 E 同步"
+
+#: T0x02000244
+msgid "Keep Signal Pins as a Group"
+msgstr "保持信号引脚成组"
+
+#: T0x02000111
+msgid "Keep the  added pin variances.  Uncheck to remove the added pin variances."
+msgstr "保留新增引脚变体；取消勾选以移除新增引脚变体。"
+
+#: T0x02000111
+msgid "Keep the  pin number re-sequence variances.  Uncheck to remove the pin resequence variances.\r\n"
+msgstr "保留引脚号重排变体；取消勾选以移除引脚重排变体。\r\n"
+
+#: T0x02000111
+msgid "Keep the Allegro Pad Stack Replacements.  Uncheck to remove the Replacements."
+msgstr "保留 Allegro 焊盘堆栈替换；取消勾选以移除替换。"
+
+#: T0x02000111
+msgid "Keep the Pad Stack Renames.  Uncheck to remove the Pad Stack Renames."
+msgstr "保留焊盘堆栈重命名；取消勾选以移除重命名。"
+
+#: T0x02000111
+msgid "Keep the Pad Stack Replacements.  Uncheck to remove the Pad Stack Replacements."
+msgstr "保留焊盘堆栈替换；取消勾选以移除替换。"
+
+#: T0x020000A9
+msgid "Keep the assigned name.  Uncheck to revert to calculator name."
+msgstr "保留指定名称；取消勾选以恢复为计算器名称。"
+
+#: T0x02000111
+msgid "Keep the deleted pin variances. Uncheck to remove the deleted pin variances."
+msgstr "保留删除引脚变体；取消勾选以移除删除引脚变体。"
+
+#: T0x02000111
+msgid "Keep the package geometries variances.  Uncheck to remove these variances."
+msgstr "保留封装几何变体；取消勾选以移除这些变体。"
+
+#: T0x02000111
+msgid "Keep the pin position changes made by variant editor.  Uncheck to remove the pin position changes."
+msgstr "保留变体编辑器所做的引脚位置修改；取消勾选以移除修改。"
+
+#: T0x02000030 T0x02000254 T0x0200027B
+msgid "Key Attributes (Left Side)"
+msgstr "关键属性 (左侧)"
+
+# ===== L =====
+
+#: T0x0200009F
+msgid "LED Color"
+msgstr "LED 颜色"
+
+#: T0x020000B5
+msgid "LP Wizard PLB09 File"
+msgstr "LP Wizard PLB09 文件"
+
+#: T0x020000C4
+msgid "Label"
+msgstr "标签"
+
+#: T0x020000B5 T0x020002B8
+msgid "Label / Property"
+msgstr "标签 / 属性"
+
+#: T0x02000030
+msgid "Label Type"
+msgstr "标签类型"
+
+#: T0x02000064 T0x020000BF T0x0200018F T0x020001E8
+msgid "Land Geometry Snap"
+msgstr "焊盘几何吸附"
+
+#: T0x02000285
+msgid "Land View"
+msgstr "焊盘视图"
+
+#: T0x020001F0
+msgid "Land X User (L_X)"
+msgstr "焊盘 X 自定义值 (L_X)"
+
+#: T0x020001F0
+msgid "Land Y User (L_Y)"
+msgstr "焊盘 Y 自定义值 (L_Y)"
+
+#: T0x020001BF T0x02000204
+msgid "Land to Land Spacing"
+msgstr "焊盘间距"
+
+#: T0x02000285
+msgid "LandD"
+msgstr "焊盘尺寸"
+
+#: T0x02000045 T0x02000237 T0x02000291 T0x02000299
+msgid "Latest Release:"
+msgstr "最新版本："
+
+#: T0x020001D5
+msgid "Lattice File"
+msgstr "Lattice 文件"
+
+#: T0x02000285
+msgid "Layer"
+msgstr "图层"
+
+#: T0x02000152
+msgid "Layer File ( Layers.xml )"
+msgstr "图层文件 (Layers.xml)"
+
+#: T0x02000091 T0x02000099 T0x02000220
+msgid "Layer Selection"
+msgstr "图层选择"
+
+#: T0x02000099 T0x020000B5 T0x02000285
+msgid "Layers"
+msgstr "图层"
+
+#: T0x0200002E
+msgid "Layers Form"
+msgstr "图层窗体"
+
+#: T0x0200021A
+msgid "Layout Exports"
+msgstr "版图导出"
+
+#: T0x020000B5
+msgid "Layout Imports"
+msgstr "版图导入"
+
+#: T0x0200023D
+msgid "Leave Items Selected"
+msgstr "保持选中状态"
+
+#: T0x02000244
+msgid "Left"
+msgstr "左侧"
+
+#: T0x0200027C
+msgid "Left Right Space"
+msgstr "左右间距"
+
+#: T0x02000254 T0x0200027B
+msgid "Library"
+msgstr "库"
+
+#: T0x0200021A
+msgid "Library Builder"
+msgstr "Library Builder"
+
+#: T0x02000059 T0x020000BC T0x020001C6 T0x020002AE
+msgid "Library Directory"
+msgstr "库目录"
+
+#: T0x020000B5
+msgid "Library Manager - Imports of EDA Tooling and Mechanical Content"
+msgstr "库管理器 - 导入 EDA 工具与结构数据"
+
+#: T0x02000059 T0x0200021A
+msgid "Library Name"
+msgstr "库名称"
+
+#: T0x020000BC
+msgid "Library Name (the name of the OLB file)"
+msgstr "库名称 (OLB 文件名)"
+
+#: T0x02000217
+msgid "Library Part Directory"
+msgstr "库器件目录"
+
+#: T0x02000115
+msgid "List all Part"
+msgstr "列出所有器件"
+
+#: T0x0200015B
+msgid "Load New"
+msgstr "加载新建"
+
+#: T0x020000B5
+msgid "Log File"
+msgstr "日志文件"
+
+# ===== M =====
+
+#: T0x020001C3
+msgid "MILS to MM"
+msgstr "mil 转 mm"
+
+#: T0x02000099
+msgid "Main"
+msgstr "主界面"
+
+#: T0x020002B8
+msgid "Make Injected/Hidden"
+msgstr "设为隐式/隐藏"
+
+#: T0x020002B8
+msgid "Make Uninjected / Unhidden"
+msgstr "取消隐式/显示"
+
+#: T0x020001C3
+msgid "Manually Divide Columns"
+msgstr "手动分割列"
+
+#: T0x020001C3
+msgid "Manually Divide Rows"
+msgstr "手动分割行"
+
+#: T0x0200022B
+msgid "Manually add column divide lines to selected area. (if needed)"
+msgstr "在选中区域手动添加列分割线(如需)"
+
+#: T0x0200022B
+msgid "Manually add row divide lines to selected area (if needed)"
+msgstr "在选中区域手动添加行分割线(如需)"
+
+#: T0x0200011C
+msgid "Map"
+msgstr "映射"
+
+#: T0x020001D6
+msgid "Map Allegro Design Authoring"
+msgstr "映射 Allegro Design Authoring"
+
+#: T0x0200011C
+msgid "Map Negation Code"
+msgstr "映射低有效标识"
+
+#: T0x020001D6
+msgid "Map OrCAD Capture"
+msgstr "映射 OrCAD Capture"
+
+#: T0x0200022B
+msgid "Map Other Columns"
+msgstr "映射其他列"
+
+#: T0x0200022B
+msgid "Map Pin Name Column"
+msgstr "映射引脚名列"
+
+#: T0x0200022B
+msgid "Map Pin Number column"
+msgstr "映射引脚号列"
+
+#: T0x020001B8
+msgid "Map by Pin Number"
+msgstr "按引脚号映射"
+
+#: T0x020001B8
+msgid "Map by Selected Set"
+msgstr "按选中集合映射"
+
+#: T0x020000F1
+msgid "Map to Allegro Pad Stack"
+msgstr "映射到 Allegro 焊盘堆栈"
+
+#: T0x02000091 T0x02000099 T0x02000285
+msgid "Mark"
+msgstr "标记"
+
+#: T0x020001C3
+msgid "Mark Injected/Hidden"
+msgstr "标记为隐式/隐藏"
+
+#: T0x02000091
+msgid "Mark at Selected Corner"
+msgstr "在选中角放置标记"
+
+#: T0x02000091
+msgid "Marker"
+msgstr "标记"
+
+#: T0x02000049 T0x0200029D
+msgid "Match case"
+msgstr "区分大小写"
+
+#: T0x02000202
+msgid "Match each Symbol to the designated Footprint View(s)"
+msgstr "将每个符号与指定的封装视图匹配"
+
+#: T0x02000049 T0x0200029D
+msgid "Match whole word"
+msgstr "全字匹配"
+
+#: T0x020000AE T0x0200012E T0x02000223 T0x02000297
+msgid "Max"
+msgstr "最大值"
+
+#: T0x02000270
+msgid "Maximum - Table"
+msgstr "最大值 - 表格"
+
+#: T0x02000244
+msgid "Maximum Pin on Side"
+msgstr "单侧最大引脚数"
+
+#: T0x02000244
+msgid "Maximum Pin on Top/Bottom"
+msgstr "顶部/底部最大引脚数"
+
+#: T0x02000099 T0x02000285
+msgid "Measure From Anchor"
+msgstr "从锚点测量"
+
+#: T0x0200001D
+msgid "Mechanical Pad Export Options"
+msgstr "机械焊盘导出选项"
+
+#: T0x0200001D
+msgid "Mechanical Pad Stack"
+msgstr "机械焊盘堆栈"
+
+#: T0x020000B5
+msgid "Mechnical Data Crop"
+msgstr "机械数据裁剪"
+
+#: T0x02000115
+msgid "Merge Selected Parts"
+msgstr "合并选中器件"
+
+#: T0x020000A4
+msgid "Message"
+msgstr "消息"
+
+#: T0x020001D5
+msgid "MicroSemi File"
+msgstr "MicroSemi 文件"
+
+#: T0x0200010C
+msgid "Migrate Later"
+msgstr "稍后迁移"
+
+#: T0x0200010C
+msgid "Migrate Now"
+msgstr "立即迁移"
+
+#: T0x020001C3
+msgid "Migrate Old Libraries..."
+msgstr "迁移旧版库..."
+
+#: T0x020000A4
+msgid "Migrate Old Part Libraries"
+msgstr "迁移旧版器件库"
+
+#: T0x020000AE T0x0200012E T0x02000223 T0x02000297
+msgid "Min"
+msgstr "最小值"
+
+#: T0x02000270
+msgid "Minimum - Table"
+msgstr "最小值 - 表格"
+
+#: T0x02000295
+msgid "Mirror Columns"
+msgstr "镜像列"
+
+#: T0x0200003C T0x02000077 T0x0200014E
+msgid "Mirror Horiz"
+msgstr "水平镜像"
+
+#: T0x0200003C T0x02000077 T0x0200014E
+msgid "Mirror Vert"
+msgstr "垂直镜像"
+
+#: T0x020001D2
+msgid "Missing Pins on Cross Probe"
+msgstr "交叉定位时缺少引脚"
+
+#: T0x020000AE
+msgid "Mode"
+msgstr "模式"
+
+#: T0x020000F9
+msgid "Modify Selected"
+msgstr "修改选中项"
+
+#: T0x0200001C T0x02000077 T0x02000134
+msgid "Mount Annular Ring"
+msgstr "安装孔环"
+
+#: T0x0200001C T0x02000077 T0x0200014E
+msgid "Mount Drill Size"
+msgstr "安装孔钻孔尺寸"
+
+#: T0x02000134
+msgid "Mount Lead Size"
+msgstr "安装引脚尺寸"
+
+#: T0x02000177 T0x0200023E
+msgid "Mount Pins"
+msgstr "安装引脚"
+
+#: T0x02000134
+msgid "Mount Style"
+msgstr "安装方式"
+
+#: T0x020001F0
+msgid "Mount X User (L_MX)"
+msgstr "安装焊盘 X 自定义值 (L_MX)"
+
+#: T0x020001F0
+msgid "Mount Y User (L_MY)"
+msgstr "安装焊盘 Y 自定义值 (L_MY)"
+
+#: T0x02000099 T0x020001C3 T0x02000281 T0x02000285 T0x02000295
+msgid "Move"
+msgstr "移动"
+
+#: T0x0200024C
+msgid "Move Bottom"
+msgstr "移到底部"
+
+#: T0x02000220
+msgid "Move Delta"
+msgstr "相对移动"
+
+#: T0x02000099
+msgid "Move Delta DX/DY"
+msgstr "相对移动 DX/DY"
+
+#: T0x02000030 T0x0200024C
+msgid "Move Down"
+msgstr "下移"
+
+#: T0x02000220
+msgid "Move Form"
+msgstr "移动窗体"
+
+#: T0x02000285
+msgid "Move Marked Set to Anchor"
+msgstr "将标记集移至锚点"
+
+#: T0x020002B8
+msgid "Move Pins to Section..."
+msgstr "将引脚移动到分区..."
+
+#: T0x020001C3
+msgid "Move Row/Column Divider"
+msgstr "移动行/列分割线"
+
+#: T0x02000285
+msgid "Move Selected Set - DX / DY"
+msgstr "移动选中集 - DX / DY"
+
+#: T0x020000B5 T0x020002B8
+msgid "Move Shape"
+msgstr "移动形状"
+
+#: T0x02000030 T0x0200024C
+msgid "Move Up"
+msgstr "上移"
+
+#: T0x02000285
+msgid "Move X"
+msgstr "X 移动"
+
+#: T0x02000285
+msgid "Move Y"
+msgstr "Y 移动"
+
+#: T0x0200022B
+msgid "Move added lines (if needed)"
+msgstr "移动已添加的分割线(如需)"
+
+#: T0x020001C3
+msgid "Move pins to section"
+msgstr "将引脚移动到分区"
+
+#: T0x02000099
+msgid "Move to Anchor (Blue)"
+msgstr "移至锚点 (蓝色)"
+
+#: T0x0200029E
+msgid "Move to Scratch8 Layer of Footprint"
+msgstr "移至封装的 Scratch8 层"
+
+#: T0x02000185
+msgid "MovePinsForm"
+msgstr "移动引脚窗体"
+
+# ===== N =====
+
+#: T0x0200009C
+msgid "NOTE:  Checked Items exist in Allegro Library and will be overwritten."
+msgstr "注意：勾选的项目在 Allegro 库中已存在，将被覆盖。"
+
+#: T0x02000080
+msgid "NOTE:  Item Not Checked exists in Allegro Library.  Check item to over-write."
+msgstr "注意：未勾选的项目在 Allegro 库中已存在；勾选后可覆盖。"
+
+#: T0x0200002E T0x02000030 T0x02000099 T0x0200012C
+msgid "Name"
+msgstr "名称"
+
+#: T0x02000030
+msgid "Name/Option"
+msgstr "名称/选项"
+
+#: T0x0200011C
+msgid "Negate"
+msgstr "标为低有效"
+
+#: T0x020002B8
+msgid "Negate Pin.."
+msgstr "低有效引脚标记..."
+
+#: T0x020001C3 T0x020001DD
+msgid "Negate Pin..."
+msgstr "低有效引脚标记..."
+
+#: T0x0200011C
+msgid "Negation Code"
+msgstr "低有效标识"
+
+#: T0x02000061
+msgid "Negative"
+msgstr "低有效"
+
+#: T0x02000059
+msgid "Netlisting Flows"
+msgstr "网表流程"
+
+#: T0x0200021A
+msgid "Network Setup"
+msgstr "网络设置"
+
+#: T0x02000030 T0x020001C3
+msgid "New"
+msgstr "新建"
+
+#: T0x020001B8
+msgid "New Pad Name"
+msgstr "新焊盘名称"
+
+#: T0x02000115
+msgid "New Part Name"
+msgstr "新器件名称"
+
+#: T0x02000030 T0x02000254 T0x0200027B
+msgid "New Property"
+msgstr "新建属性"
+
+#: T0x02000045 T0x02000291
+msgid "New Release"
+msgstr "新版本"
+
+#: T0x02000030
+msgid "New Template"
+msgstr "新建模板"
+
+#: T0x0200012C
+msgid "New Value"
+msgstr "新值"
+
+#: T0x020001C3 T0x02000227
+msgid "Next Page"
+msgstr "下一页"
+
+#: T0x02000244
+msgid "No Connect Pins"
+msgstr "悬空(NC)引脚"
+
+#: T0x02000064 T0x020000BF T0x020000CF
+msgid "No Probe Top Excess"
+msgstr "禁测区顶层外扩"
+
+#: T0x02000285
+msgid "NoDim"
+msgstr "无尺寸"
+
+#: T0x020000AE T0x0200012E T0x02000223 T0x02000297
+msgid "Nom"
+msgstr "标称值"
+
+#: T0x02000270
+msgid "Nominal - Table"
+msgstr "标称值 - 表格"
+
+#: T0x02000061
+msgid "Non Logic"
+msgstr "非逻辑"
+
+#: T0x02000059 T0x02000061 T0x020000DE
+msgid "None"
+msgstr "无"
+
+#: T0x020001B0
+msgid "Not All Pins are Assigned or Invalid Assignment Exists."
+msgstr "并非所有引脚都已分配，或存在无效分配。"
+
+#: T0x02000033 T0x02000158
+msgid "Not Marked"
+msgstr "未标记"
+
+#: T0x0200021A
+msgid "Not Used"
+msgstr "未使用"
+
+#: T0x0200001D
+msgid "Note - For use on boards with negative planes."
+msgstr "注：用于带负片层的 PCB。"
+
+#: T0x02000223
+msgid "Note:"
+msgstr "注："
+
+#: T0x0200021A
+msgid "Note: Restart is required for configuration change to take into effect"
+msgstr "注：配置更改需重启软件后生效"
+
+#: T0x0200009F
+msgid "Note: Thru hole wire length is not shown in the diagram."
+msgstr "注：图示中未显示通孔引线长度。"
+
+#: T0x020001CD
+msgid "Number Of"
+msgstr "数量"
+
+#: T0x0200001C T0x0200003C T0x020000AF
+msgid "Number of Rows"
+msgstr "行数"
+
+#: T0x0200001C T0x0200003C T0x02000077
+msgid "Numeric"
+msgstr "数字"
+
+# ===== O =====
+
+#: T0x02000039 T0x02000041 T0x020000A4
+msgid "OK"
+msgstr "确定"
+
+#: T0x02000024 T0x020000F7 T0x020000FF
+msgid "Oblong"
+msgstr "长圆形"
+
+#: T0x02000030 T0x02000099 T0x02000254 T0x0200027B
+msgid "Offset"
+msgstr "偏移"
+
+#: T0x02000099
+msgid "Offset from Anchor"
+msgstr "相对锚点偏移"
+
+#: T0x02000091
+msgid "Offset {X,Y}"
+msgstr "偏移 {X,Y}"
+
+#: T0x02000285
+msgid "Offsets X/Y"
+msgstr "X/Y 偏移"
+
+#: T0x020001C3
+msgid "Open"
+msgstr "打开"
+
+#: T0x020000BC
+msgid "Open Capture After Export"
+msgstr "导出后打开 Capture"
+
+#: T0x0200001D
+msgid "Open Footprint in Allegro"
+msgstr "在 Allegro 中打开封装"
+
+#: T0x020000F1
+msgid "Open Pad"
+msgstr "打开焊盘"
+
+#: T0x020001C3
+msgid "Open Project"
+msgstr "打开工程"
+
+#: T0x020001CD
+msgid "Optimize"
+msgstr "优化"
+
+#: T0x020001CD
+msgid "Optimize Horizontal Cuts"
+msgstr "优化水平分割线"
+
+#: T0x020001CD
+msgid "Optimize Vertical Cuts"
+msgstr "优化垂直分割线"
+
+#: T0x02000168 T0x02000230 T0x02000270 T0x02000292 T0x020002B3
+msgid "Options"
+msgstr "选项"
+
+#: T0x020000B5
+msgid "OrCAD Capture (XML)"
+msgstr "OrCAD Capture (XML)"
+
+#: T0x020000B5
+msgid "OrCAD Capture DB Extract"
+msgstr "OrCAD Capture 数据库提取"
+
+#: T0x020000BC
+msgid "OrCAD Capture Export"
+msgstr "OrCAD Capture 导出"
+
+#: T0x020001C3
+msgid "OrCAD Capture Symbols..."
+msgstr "OrCAD Capture 符号..."
+
+#: T0x0200021A
+msgid "OrCAD Export Dir"
+msgstr "OrCAD 导出目录"
+
+#: T0x020000A0 T0x02000118 T0x020001B2 T0x02000299
+msgid "OrCAD Library Builder"
+msgstr "OrCAD Library Builder"
+
+#: T0x02000118
+msgid "OrCAD Library Builder License Status"
+msgstr "OrCAD Library Builder 许可证状态"
+
+#: T0x02000291
+msgid "OrCAD LibraryBuilder"
+msgstr "OrCAD Library Builder"
+
+#: T0x020001C3
+msgid "OrCAD PCB / Allegro Export"
+msgstr "OrCAD PCB / Allegro 导出"
+
+#: T0x020001AF
+msgid "OrCAD Pin Spread Sheet Export"
+msgstr "OrCAD 引脚电子表格导出"
+
+#: T0x02000285
+msgid "Order Pin Numbers - Variant"
+msgstr "重排引脚编号 - 变体"
+
+#: T0x02000099
+msgid "Out"
+msgstr "缩小"
+
+#: T0x02000244
+msgid "Output Pin Assignment"
+msgstr "输出引脚分配"
+
+#: T0x0200009F
+msgid "Overall height"
+msgstr "总高度"
+
+#: T0x02000152
+msgid "Overwrite Checked Items"
+msgstr "覆盖勾选项目"
+
+#: T0x02000152
+msgid "Overwrite checked settings from the install directory"
+msgstr "使用安装目录中的文件覆盖所选设置"
+
+# ===== P =====
+
+#: T0x02000059
+msgid "PADS Export Dir."
+msgstr "PADS 导出目录"
+
+#: T0x020001C3 T0x02000217
+msgid "PADS Layout Export"
+msgstr "PADS Layout 导出"
+
+#: T0x02000217
+msgid "PADS Layout Selection"
+msgstr "PADS Layout 选择"
+
+#: T0x020000B5
+msgid "PADS Logic"
+msgstr "PADS Logic"
+
+#: T0x0200021A
+msgid "PADS Logic / Layout"
+msgstr "PADS Logic / Layout"
+
+#: T0x02000234
+msgid "PADS Logic 2007+ Reader"
+msgstr "PADS Logic 2007+ 读取器"
+
+#: T0x020002AE
+msgid "PADS Logic Export Form"
+msgstr "PADS Logic 导出窗体"
+
+#: T0x020001C3
+msgid "PADS Logic Symbols..."
+msgstr "PADS Logic 符号..."
+
+#: T0x02000254 T0x0200027B
+msgid "PCB Footprint / Land Pattern Link"
+msgstr "PCB 封装 / 焊盘图形关联"
+
+#: T0x020001BF T0x0200021A
+msgid "PCB Settings"
+msgstr "PCB 设置"
+
+#: T0x02000152
+msgid "PCB Settings ( Settings / PCB_Settings.xml )"
+msgstr "PCB 设置 (Settings / PCB_Settings.xml)"
+
+#: T0x020001C3
+msgid "PDF"
+msgstr "PDF"
+
+#: T0x020001C3 T0x02000295
+msgid "PDF Extraction"
+msgstr "PDF 提取"
+
+#: T0x0200022B
+msgid "PDF Extraction (Show PDF File)"
+msgstr "PDF 提取（显示 PDF 文件）"
+
+#: T0x0200003D T0x020000A0
+msgid "PDF Reader Powered by Foxit."
+msgstr "PDF 阅读引擎由 Foxit 提供支持。"
+
+#: T0x020001C3
+msgid "PDF..."
+msgstr "PDF..."
+
+#: T0x02000254 T0x0200027B
+msgid "PPT Record Index"
+msgstr "PPT 记录索引"
+
+#: T0x020001A7
+msgid "Package Libraries"
+msgstr "封装库"
+
+#: T0x020000A9
+msgid "Package Rename Variance"
+msgstr "封装重命名变体"
+
+#: T0x020000B5
+msgid "Package,  Pad Stack/Via  Name Mapping"
+msgstr "封装、焊盘堆栈/过孔名称映射"
+
+#: T0x020001FB
+msgid "Package, Via, Pad Stack Renaming"
+msgstr "封装、过孔、焊盘堆栈重命名"
+
+#: T0x020000B5
+msgid "Packages / Pads"
+msgstr "封装 / 焊盘"
+
+#: T0x020000A4
+msgid "Packages Libraries"
+msgstr "封装库"
+
+#: T0x020000DE T0x02000290
+msgid "Pad 2 Location"
+msgstr "焊盘 2 位置"
+
+#: T0x02000026
+msgid "Pad Designer Interface"
+msgstr "Pad Designer 接口"
+
+#: T0x02000285
+msgid "Pad Hole Calculator"
+msgstr "焊盘孔径计算器"
+
+#: T0x020001B8 T0x02000281
+msgid "Pad Name"
+msgstr "焊盘名称"
+
+#: T0x0200001C T0x02000024 T0x0200002C T0x02000034
+msgid "Pad Shape"
+msgstr "焊盘形状"
+
+#: T0x020000E7
+msgid "Pad Shape (Inner)"
+msgstr "焊盘形状 (内层)"
+
+#: T0x020000E7
+msgid "Pad Shape (Outer)"
+msgstr "焊盘形状 (外层)"
+
+#: T0x0200001C T0x02000024 T0x0200003C
+msgid "Pad Shape Pin 1"
+msgstr "第 1 脚焊盘形状"
+
+#: T0x02000285
+msgid "Pad Stack Calculator"
+msgstr "焊盘堆栈计算器"
+
+#: T0x02000285
+msgid "Pad Stack Calculator - Variant"
+msgstr "焊盘堆栈计算器 - 变体"
+
+#: T0x02000099
+msgid "Pad Stack Calculator Form"
+msgstr "焊盘堆栈计算器窗体"
+
+#: T0x020001B8 T0x02000285
+msgid "Pad Stack Mapping"
+msgstr "焊盘堆栈映射"
+
+#: T0x02000285
+msgid "Pad Stack Mapping - Variant"
+msgstr "焊盘堆栈映射 - 变体"
+
+#: T0x02000089
+msgid "Pad Stack Renaming"
+msgstr "焊盘堆栈重命名"
+
+#: T0x02000285
+msgid "Pad Stack Renaming - Variant"
+msgstr "焊盘堆栈重命名 - 变体"
+
+#: T0x02000285
+msgid "Pad Stack Replacement - Variant"
+msgstr "焊盘堆栈替换 - 变体"
+
+#: T0x020001B0
+msgid "Pad Stack Sequence Form"
+msgstr "引脚编号重排窗体"
+
+#: T0x02000160
+msgid "Pad Stack Variance Name"
+msgstr "焊盘堆栈变体名称"
+
+#: T0x02000099
+msgid "Pad Stack Variances"
+msgstr "焊盘堆栈变体"
+
+#: T0x02000080 T0x0200009C T0x02000160
+msgid "Pad Stacks"
+msgstr "焊盘堆栈"
+
+#: T0x02000099
+msgid "Pad Stacks  Used In Part"
+msgstr "当前器件使用的焊盘堆栈"
+
+#: T0x02000099
+msgid "Pad Type"
+msgstr "焊盘类型"
+
+#: T0x02000099
+msgid "Pad Variant"
+msgstr "焊盘变体"
+
+#: T0x02000099
+msgid "Pad, Paste, Solder Layers Visible"
+msgstr "显示焊盘、钢网与阻焊层"
+
+#: T0x02000099
+msgid "Pad, Paste, Solder Layers Visible."
+msgstr "显示焊盘、钢网与阻焊层。"
+
+#: T0x0200012E T0x020002B3
+msgid "Pad/Hole Calculator"
+msgstr "焊盘/孔径计算器"
+
+#: T0x02000285
+msgid "PadTool"
+msgstr "焊盘工具"
+
+#: T0x02000217
+msgid "Pads Directory"
+msgstr "焊盘目录"
+
+#: T0x02000234
+msgid "Pads Logic Input Form - Version 2007+"
+msgstr "PADS Logic 输入窗体 - 2007+"
+
+#: T0x020001C3
+msgid "Part"
+msgstr "器件"
+
+#: T0x02000104
+msgid "Part Directory"
+msgstr "器件目录"
+
+#: T0x020001A7
+msgid "Part Directory - Working in Progress"
+msgstr "器件目录 - 进行中"
+
+#: T0x020001C3
+msgid "Part Libraries..."
+msgstr "器件库..."
+
+#: T0x02000174
+msgid "Part Name"
+msgstr "器件名称"
+
+#: T0x0200021A
+msgid "Part Number Column Name"
+msgstr "料号列名"
+
+#: T0x020001C3 T0x020001DD T0x020002B8
+msgid "Paste"
+msgstr "粘贴"
+
+#: T0x0200003E
+msgid "Paste Checker Board"
+msgstr "钢网棋盘格"
+
+#: T0x02000064 T0x020000BF T0x020000CF
+msgid "Paste Mask Excess"
+msgstr "钢网(Paste)外扩"
+
+#: T0x020001CA T0x02000230
+msgid "Paste Mask X Size"
+msgstr "钢网 X 尺寸"
+
+#: T0x020001CA T0x02000230
+msgid "Paste Mask Y Size"
+msgstr "钢网 Y 尺寸"
+
+#: T0x0200021A
+msgid "Paths to Tool Executables"
+msgstr "工具可执行文件路径"
+
+#: T0x020001C3
+msgid "PdfExtraction"
+msgstr "PDF 提取"
+
+#: T0x02000099 T0x02000285
+msgid "Pick  and Move"
+msgstr "拾取并移动"
+
+#: T0x02000285
+msgid "Pin"
+msgstr "引脚"
+
+#: T0x0200017D
+msgid "Pin  Name"
+msgstr "引脚名称"
+
+#: T0x02000034
+msgid "Pin 1 Start"
+msgstr "第 1 脚起始位置"
+
+#: T0x02000298
+msgid "Pin 1 Start Angle"
+msgstr "第 1 脚起始角度"
+
+#: T0x020001C3
+msgid "Pin Assignment"
+msgstr "引脚分配"
+
+#: T0x02000244
+msgid "Pin Assignment Constraints"
+msgstr "引脚分配约束"
+
+#: T0x020001C3
+msgid "Pin Assignments"
+msgstr "引脚分配"
+
+#: T0x02000298
+msgid "Pin Center"
+msgstr "引脚中心"
+
+#: T0x020002B8
+msgid "Pin Direction"
+msgstr "引脚方向"
+
+#: T0x0200017D
+msgid "Pin Function"
+msgstr "引脚功能"
+
+#: T0x02000061
+msgid "Pin Function Form"
+msgstr "引脚功能窗体"
+
+#: T0x020000B5 T0x020002B8
+msgid "Pin Functions"
+msgstr "引脚功能"
+
+#: T0x0200027C
+msgid "Pin Grid"
+msgstr "引脚网格"
+
+#: T0x0200017D T0x020001DD T0x020002B8
+msgid "Pin Group"
+msgstr "引脚组"
+
+#: T0x02000244
+msgid "Pin Grouping"
+msgstr "引脚分组"
+
+#: T0x020002B8
+msgid "Pin Interface Group"
+msgstr "引脚接口组"
+
+#: T0x0200001C T0x020000AF T0x02000177
+msgid "Pin Mirror Horiz"
+msgstr "引脚水平镜像"
+
+#: T0x0200001C T0x020000AF T0x02000177
+msgid "Pin Mirror Vert"
+msgstr "引脚垂直镜像"
+
+#: T0x02000281 T0x020002B8
+msgid "Pin Name"
+msgstr "引脚名称"
+
+#: T0x0200027C
+msgid "Pin Name Font"
+msgstr "引脚名称字体"
+
+#: T0x0200027C
+msgid "Pin Name Height"
+msgstr "引脚名称字高"
+
+#: T0x0200018D
+msgid "Pin Name Key"
+msgstr "引脚名称关键字"
+
+#: T0x0200027C
+msgid "Pin Name Offset Add"
+msgstr "引脚名称附加偏移"
+
+#: T0x0200027C
+msgid "Pin Name Offset X"
+msgstr "引脚名称 X 偏移"
+
+#: T0x0200027C
+msgid "Pin Name Offset Y"
+msgstr "引脚名称 Y 偏移"
+
+#: T0x02000176
+msgid "Pin Name contains"
+msgstr "引脚名称包含"
+
+#: T0x020001B8 T0x020002B8
+msgid "Pin Number"
+msgstr "引脚编号"
+
+#: T0x0200027C
+msgid "Pin Number Font"
+msgstr "引脚编号字体"
+
+#: T0x0200027C
+msgid "Pin Number Height"
+msgstr "引脚编号字高"
+
+#: T0x0200027C
+msgid "Pin Number Offset X"
+msgstr "引脚编号 X 偏移"
+
+#: T0x0200027C
+msgid "Pin Number Offset Y"
+msgstr "引脚编号 Y 偏移"
+
+#: T0x02000281
+msgid "Pin Origin"
+msgstr "引脚原点"
+
+#: T0x020000E7
+msgid "Pin Pitch"
+msgstr "引脚间距"
+
+#: T0x020000E7
+msgid "Pin Pitch (Inner)"
+msgstr "引脚间距 (内排)"
+
+#: T0x020000DE
+msgid "Pin Pitch (d)"
+msgstr "引脚间距 (d)"
+
+#: T0x02000024 T0x020000DE T0x020000F7
+msgid "Pin Pitch (e)"
+msgstr "引脚间距 (e)"
+
+#: T0x0200015E
+msgid "Pin Pitch (e) Max"
+msgstr "引脚间距 (e) 最大值"
+
+#: T0x0200015E
+msgid "Pin Pitch (e) Min"
+msgstr "引脚间距 (e) 最小值"
+
+#: T0x02000034
+msgid "Pin Pitch X"
+msgstr "X 向引脚间距"
+
+#: T0x0200001C T0x0200003C T0x02000077
+msgid "Pin Pitch X (d)"
+msgstr "X 向引脚间距 (d)"
+
+#: T0x020000AF
+msgid "Pin Pitch X (e)"
+msgstr "X 向引脚间距 (e)"
+
+#: T0x02000134
+msgid "Pin Pitch X (e1)"
+msgstr "X 向引脚间距 (e1)"
+
+#: T0x02000034
+msgid "Pin Pitch Y"
+msgstr "Y 向引脚间距"
+
+#: T0x0200001C T0x0200003C T0x02000077
+msgid "Pin Pitch Y (e)"
+msgstr "Y 向引脚间距 (e)"
+
+#: T0x020000AF
+msgid "Pin Pitch Y (e1)"
+msgstr "Y 向引脚间距 (e1)"
+
+#: T0x0200013A
+msgid "Pin Report on the Graphics Footprint View."
+msgstr "在封装图形视图上的引脚报告。"
+
+#: T0x0200013A
+msgid "Pin Report on the Graphics Symbol View."
+msgstr "在符号图形视图上的引脚报告。"
+
+#: T0x0200001C T0x020000AF T0x020000EF
+msgid "Pin Rotated"
+msgstr "引脚旋转"
+
+#: T0x020001B8 T0x02000281
+msgid "Pin Rotation"
+msgstr "引脚旋转角度"
+
+#: T0x020001C3
+msgid "Pin Sequence"
+msgstr "引脚编号序列"
+
+#: T0x020002B8
+msgid "Pin Shape/Function"
+msgstr "引脚形状/功能"
+
+#: T0x02000290
+msgid "Pin Step Left"
+msgstr "左侧引脚步进"
+
+#: T0x02000290
+msgid "Pin Step Right"
+msgstr "右侧引脚步进"
+
+#: T0x020001AF
+msgid "Pin Style"
+msgstr "引脚样式"
+
+#: T0x020001BB
+msgid "Pin Swap Codes"
+msgstr "引脚交换代码"
+
+#: T0x020002B8
+msgid "Pin Swap ID"
+msgstr "引脚交换 ID"
+
+#: T0x020001BB
+msgid "Pin Symbol Assignement / Side"
+msgstr "符号引脚分配 / 所在边"
+
+#: T0x0200001C T0x0200003C T0x02000077
+msgid "Pin Syntax"
+msgstr "引脚编号语法"
+
+#: T0x0200027C
+msgid "Pin Wisker"
+msgstr "引脚线长度"
+
+#: T0x020001AF
+msgid "Pin long (whisker) length"
+msgstr "长引脚线长度"
+
+#: T0x0200011C
+msgid "Pin names ending with"
+msgstr "引脚名结尾为"
+
+#: T0x020001AF
+msgid "Pin short  (whisker) length"
+msgstr "短引脚线长度"
+
+#: T0x020000E7 T0x02000246
+msgid "PinNumber Type"
+msgstr "引脚编号类型"
+
+#: T0x02000285
+msgid "PinTool"
+msgstr "引脚工具"
+
+#: T0x020000E7
+msgid "Pins A"
+msgstr "A 边引脚数"
+
+#: T0x020000E7
+msgid "Pins A2"
+msgstr "A2 引脚数"
+
+#: T0x020000E7
+msgid "Pins B"
+msgstr "B 边引脚数"
+
+#: T0x020000E7
+msgid "Pins B2"
+msgstr "B2 引脚数"
+
+#: T0x02000034
+msgid "Pins Bottom"
+msgstr "底部引脚数"
+
+#: T0x02000024 T0x020000EF T0x020000F7
+msgid "Pins D"
+msgstr "D 向引脚数"
+
+#: T0x02000024 T0x020000EF T0x020000F7
+msgid "Pins E"
+msgstr "E 向引脚数"
+
+#: T0x02000034 T0x020000DE T0x0200019E
+msgid "Pins Left"
+msgstr "左侧引脚数"
+
+#: T0x0200002E
+msgid "Pins Only"
+msgstr "仅引脚"
+
+#: T0x02000034 T0x020000DE T0x0200019E
+msgid "Pins Right"
+msgstr "右侧引脚数"
+
+#: T0x0200001C T0x020000AF T0x0200014E
+msgid "Pins Row 1"
+msgstr "第 1 排引脚数"
+
+#: T0x0200001C T0x020000AF T0x0200014E
+msgid "Pins Row 2"
+msgstr "第 2 排引脚数"
+
+#: T0x0200001C T0x0200014E T0x02000177
+msgid "Pins Row 3"
+msgstr "第 3 排引脚数"
+
+#: T0x0200001C T0x0200014E T0x02000177
+msgid "Pins Row 4"
+msgstr "第 4 排引脚数"
+
+#: T0x0200001C T0x0200014E T0x02000177
+msgid "Pins Row 5"
+msgstr "第 5 排引脚数"
+
+#: T0x02000205
+msgid "Pins Search"
+msgstr "引脚搜索"
+
+#: T0x02000034
+msgid "Pins Top"
+msgstr "顶部引脚数"
+
+#: T0x02000077 T0x02000134 T0x02000205
+msgid "Pins Total"
+msgstr "总引脚数"
+
+#: T0x0200003C
+msgid "Pins per Row"
+msgstr "每排引脚数"
+
+#: T0x02000109 T0x020001CA T0x02000230 T0x02000292
+msgid "Placement Grid X"
+msgstr "X 向放置网格"
+
+#: T0x02000109 T0x020001CA T0x02000230 T0x02000292
+msgid "Placement Grid Y"
+msgstr "Y 向放置网格"
+
+#: T0x02000064 T0x020000BF T0x0200018F T0x020001E8
+msgid "Placement Tol"
+msgstr "贴装公差"
+
+#: T0x0200009C
+msgid "Please Uncheck to not overwrite."
+msgstr "如不覆盖，请取消勾选。"
+
+#: T0x020000A4
+msgid "Please set old (Version 16.6.42 or earlier) symbols and/or packages library path to migrate."
+msgstr "请设置待迁移的旧版（16.6.42 及更早）符号或封装库路径。"
+
+#: T0x02000041
+msgid "Please specify the delimiter in the text file"
+msgstr "请指定文本文件中的分隔符"
+
+#: T0x02000298
+msgid "Polarity Angle"
+msgstr "极性角度"
+
+#: T0x02000298
+msgid "Polarity Key Height"
+msgstr "极性键高度"
+
+#: T0x02000298
+msgid "Polarity Key Width"
+msgstr "极性键宽度"
+
+#: T0x02000298
+msgid "Polarity Marker"
+msgstr "极性标记"
+
+#: T0x02000244
+msgid "Power Pins"
+msgstr "电源引脚"
+
+#: T0x02000285
+msgid "Pref."
+msgstr "首选项"
+
+#: T0x020000B5
+msgid "Prefer."
+msgstr "首选项"
+
+#: T0x020000B5 T0x020002B8
+msgid "Preferences"
+msgstr "首选项"
+
+#: T0x020001D7
+msgid "Preferences Form"
+msgstr "首选项窗体"
+
+#: T0x02000227
+msgid "Prev Page"
+msgstr "上一页"
+
+#: T0x020001C3
+msgid "Previous Page"
+msgstr "上一页"
+
+#: T0x02000174
+msgid "Project Location"
+msgstr "工程位置"
+
+#: T0x0200021A
+msgid "Projects Default Path"
+msgstr "工程默认路径"
+
+#: T0x02000104
+msgid "Projects Location"
+msgstr "工程位置"
+
+#: T0x02000030 T0x020001D6 T0x02000254 T0x0200027B
+msgid "Properties"
+msgstr "属性"
+
+#: T0x02000254 T0x0200027B
+msgid "Properties, Attributes, and Styles"
+msgstr "属性、特性与样式"
+
+#: T0x02000030 T0x02000254
+msgid "Property"
+msgstr "属性"
+
+#: T0x0200021E
+msgid "Pull Back"
+msgstr "内缩(Pull Back)"
+
+#: T0x020000F9
+msgid "Pull Back from Corner"
+msgstr "从角点内缩"
+
+# ===== Q =====
+
+#: T0x02000118 T0x0200016F
+msgid "Quit"
+msgstr "退出"
+
+# ===== R =====
+
+#: T0x020000B4
+msgid "Range of Values"
+msgstr "取值范围"
+
+#: T0x02000034 T0x020000E7
+msgid "Rd Thermal"
+msgstr "圆角散热焊盘"
+
+#: T0x02000034 T0x020000FF T0x0200021E T0x0200022E
+msgid "Rd Thermal (Rounding)"
+msgstr "散热焊盘 (圆角)"
+
+#: T0x020001C3
+msgid "Ready"
+msgstr "就绪"
+
+#: T0x020000B0
+msgid "Recheck License"
+msgstr "重新检查许可证"
+
+#: T0x0200002C T0x0200006B T0x020000AF
+msgid "Rectangle"
+msgstr "矩形"
+
+#: T0x020000B5 T0x020002B8
+msgid "Rectangle to Polygon"
+msgstr "矩形转多边形"
+
+#: T0x0200009F
+msgid "Red"
+msgstr "红色"
+
+#: T0x02000099
+msgid "Red / Green"
+msgstr "红 / 绿"
+
+#: T0x02000285
+msgid "Red/Green"
+msgstr "红/绿"
+
+#: T0x020001C3
+msgid "Redo"
+msgstr "重做"
+
+#: T0x0200015F
+msgid "Ref Des Place Assy"
+msgstr "装配层位号放置"
+
+#: T0x0200015F
+msgid "Ref Des Place Silk"
+msgstr "丝印层位号放置"
+
+#: T0x020000F1
+msgid "Refresh List"
+msgstr "刷新列表"
+
+#: T0x02000030 T0x02000254 T0x0200027B
+msgid "Relative Origin"
+msgstr "相对原点"
+
+#: T0x020000A4
+msgid "Remove"
+msgstr "移除"
+
+#: T0x02000099 T0x02000285
+msgid "Remove All Marks"
+msgstr "清除所有标记"
+
+#: T0x02000234
+msgid "Remove Decal Library After Merging with Part Type."
+msgstr "与器件类型合并后移除 Decal 库。"
+
+#: T0x0200024C
+msgid "Remove Empty Sections"
+msgstr "移除空分区"
+
+#: T0x020002B8
+msgid "Remove Graphics"
+msgstr "移除图形"
+
+#: T0x0200021A
+msgid "Remove Library Search Path"
+msgstr "移除库搜索路径"
+
+#: T0x02000285
+msgid "Remove Mark"
+msgstr "移除标记"
+
+#: T0x02000091
+msgid "Remove Marks"
+msgstr "移除标记"
+
+#: T0x02000099
+msgid "Remove Unused"
+msgstr "移除未使用项"
+
+#: T0x0200022B
+msgid "Remove Watermark (if needed)"
+msgstr "移除水印(如需)"
+
+#: T0x02000089
+msgid "Rename"
+msgstr "重命名"
+
+#: T0x0200011C T0x020001C3
+msgid "Replace"
+msgstr "替换"
+
+#: T0x0200029D
+msgid "Replace All"
+msgstr "全部替换"
+
+#: T0x0200029D
+msgid "Replace Next"
+msgstr "替换下一个"
+
+#: T0x020000BC
+msgid "Replace Part In Library"
+msgstr "替换库中器件"
+
+#: T0x0200029D
+msgid "Replace with"
+msgstr "替换为"
+
+#: T0x0200013A T0x02000202
+msgid "Report"
+msgstr "报告"
+
+#: T0x02000285
+msgid "Report - Pad Stack Layer Stack Up"
+msgstr "报告 - 焊盘堆栈叠层结构"
+
+#: T0x02000285
+msgid "Report - Pin Assignment Logical"
+msgstr "报告 - 逻辑引脚分配"
+
+#: T0x02000285
+msgid "Report - Pin Assignment Physical"
+msgstr "报告 - 物理引脚分配"
+
+#: T0x020001FB
+msgid "Report All Names"
+msgstr "报告所有名称"
+
+#: T0x020001FB
+msgid "Report Names Greater Than 31 Characters"
+msgstr "报告超过 31 个字符的名称"
+
+#: T0x02000175
+msgid "Report Selected Objects"
+msgstr "报告选中对象"
+
+#: T0x02000176 T0x0200023D T0x02000285
+msgid "Reports"
+msgstr "报告"
+
+#: T0x02000099
+msgid "Reset"
+msgstr "重置"
+
+#: T0x02000204
+msgid "Reset All"
+msgstr "全部重置"
+
+#: T0x0200027B
+msgid "Reset and Refresh From Updated Style"
+msgstr "从更新后的样式重置并刷新"
+
+#: T0x0200021A
+msgid "Reset to Default Path"
+msgstr "重置为默认路径"
+
+#: T0x020001C3
+msgid "Restore Default Settings..."
+msgstr "恢复默认设置..."
+
+#: T0x02000152
+msgid "Restore From Install Directory"
+msgstr "从安装目录恢复"
+
+#: T0x020000B5
+msgid "Restore Last Session"
+msgstr "恢复上次会话"
+
+#: T0x020001DD
+msgid "Reverse Column Headers"
+msgstr "反转列标题"
+
+#: T0x020001DD
+msgid "Reverse Row Headers"
+msgstr "反转行标题"
+
+#: T0x02000244
+msgid "Right"
+msgstr "右侧"
+
+#: T0x02000099
+msgid "Right Triangle Calculator"
+msgstr "直角三角形计算器"
+
+#: T0x02000099 T0x02000285
+msgid "Rotate"
+msgstr "旋转"
+
+#: T0x0200003C T0x02000077 T0x0200014E
+msgid "Rotated"
+msgstr "已旋转"
+
+#: T0x020000C4
+msgid "Rotation"
+msgstr "旋转角度"
+
+#: T0x02000099
+msgid "Round"
+msgstr "圆角"
+
+#: T0x02000099
+msgid "Round  / Chamfer Selected Corners"
+msgstr "对选中角做圆角 / 倒角"
+
+#: T0x020000F9
+msgid "Round Selected Corner(s)"
+msgstr "对选中角做圆角"
+
+#: T0x0200016B
+msgid "Row"
+msgstr "行"
+
+#: T0x02000230 T0x02000292
+msgid "Row Offset"
+msgstr "行偏移"
+
+#: T0x0200012C T0x020001CD
+msgid "Rows"
+msgstr "行"
+
+#: T0x02000285
+msgid "Rules"
+msgstr "规则"
+
+#: T0x0200016F
+msgid "Run EDABuilder"
+msgstr "运行 EDABuilder"
+
+#: T0x02000217
+msgid "Run PADS"
+msgstr "运行 PADS"
+
+# ===== S =====
+
+#: T0x0200021A
+msgid "STEP  Part Browser"
+msgstr "STEP 器件浏览器"
+
+#: T0x02000030 T0x02000099 T0x020001C3 T0x0200021A
+msgid "Save"
+msgstr "保存"
+
+#: T0x02000030
+msgid "Save As"
+msgstr "另存为"
+
+#: T0x020001C3
+msgid "Save As New Calculator Settings..."
+msgstr "另存为新计算器设置..."
+
+#: T0x020001C3
+msgid "Save As New PCB Settings..."
+msgstr "另存为新 PCB 设置..."
+
+#: T0x020001C3
+msgid "Save Layers File"
+msgstr "保存图层文件"
+
+#: T0x02000160
+msgid "Save Pad Stack As"
+msgstr "焊盘堆栈另存为"
+
+#: T0x02000160
+msgid "Save Pad Stack as Variance"
+msgstr "将焊盘堆栈另存为变体"
+
+#: T0x020001FB
+msgid "Save to File"
+msgstr "保存到文件"
+
+#: T0x020001C3
+msgid "SaveAs..."
+msgstr "另存为..."
+
+#: T0x0200029E
+msgid "Scale the Frame ( Percent )"
+msgstr "缩放边框 (百分比)"
+
+#: T0x02000059
+msgid "Scaling on Export"
+msgstr "导出时缩放"
+
+#: T0x0200022B
+msgid "Schematic Symbol Creation Assistant"
+msgstr "原理图符号创建向导"
+
+#: T0x020000B5
+msgid "Schematic Symbol Imports"
+msgstr "原理图符号导入"
+
+#: T0x02000152
+msgid "Schematic Symbol Styles ( Styles / *.xml )"
+msgstr "原理图符号样式 (Styles / *.xml)"
+
+#: T0x020001C3 T0x020001DD
+msgid "ScratchPad"
+msgstr "暂存表"
+
+#: T0x02000152
+msgid "Scripts Directory"
+msgstr "脚本目录"
+
+#: T0x020001C3 T0x020002B8
+msgid "Section"
+msgstr "分区"
+
+#: T0x0200024C
+msgid "Sections"
+msgstr "分区"
+
+#: T0x020000B5
+msgid "Select"
+msgstr "选择"
+
+#: T0x020000B5 T0x020002B8
+msgid "Select - Click"
+msgstr "点选"
+
+#: T0x02000234
+msgid "Select / Multi Select the individual  symbol.p ( Part ) files."
+msgstr "选择 / 多选单个 symbol.p（器件）文件。"
+
+#: T0x020000A5
+msgid "Select / Multi Select the individual symbol.<n> files contained in the SYM directory."
+msgstr "选择 / 多选 SYM 目录中的单个 symbol.<n> 文件。"
+
+#: T0x02000234
+msgid "Select / Multi Select the individual symbol.c (Symbol Decal )  files."
+msgstr "选择 / 多选单个 symbol.c（符号图形 Decal）文件。"
+
+#: T0x0200010D
+msgid "Select / Multi Select the individual symbol.inp (Symbol )  files."
+msgstr "选择 / 多选单个 symbol.inp（符号）文件。"
+
+#: T0x020000AC T0x020000B5 T0x020001C3 T0x02000295
+msgid "Select Area"
+msgstr "框选区域"
+
+#: T0x0200022B
+msgid "Select Area containing the data you want to extract"
+msgstr "框选包含待提取数据的区域"
+
+#: T0x02000041
+msgid "Select Delimiter in Text File"
+msgstr "选择文本文件分隔符"
+
+#: T0x02000174
+msgid "Select FPGA Report"
+msgstr "选择 FPGA 报告"
+
+#: T0x02000124
+msgid "Select Library Directory"
+msgstr "选择库目录"
+
+#: T0x02000174
+msgid "Select PDF File"
+msgstr "选择 PDF 文件"
+
+#: T0x02000279
+msgid "Select Pads"
+msgstr "选择焊盘"
+
+#: T0x020001C3 T0x020002B8
+msgid "Select Pins and Drop"
+msgstr "选择并放置引脚"
+
+#: T0x02000174
+msgid "Select Text File"
+msgstr "选择文本文件"
+
+#: T0x0200029E
+msgid "Select a Set of Objects to Crop"
+msgstr "选择要裁剪的对象集合"
+
+#: T0x02000233
+msgid "Select another PDF"
+msgstr "选择其他 PDF"
+
+#: T0x020001C3
+msgid "Select from table then drop"
+msgstr "从表格选择后放置"
+
+#: T0x0200002E
+msgid "Selectable"
+msgstr "可选"
+
+#: T0x02000275
+msgid "Selected Object Report"
+msgstr "选中对象报告"
+
+#: T0x0200011C
+msgid "Selected pin names"
+msgstr "选中的引脚名"
+
+#: T0x020002BF
+msgid "Selection"
+msgstr "选择"
+
+#: T0x020002B8
+msgid "Sequence"
+msgstr "序号"
+
+#: T0x02000285
+msgid "Set"
+msgstr "设置"
+
+#: T0x02000099 T0x02000285
+msgid "Set  Anchor on Selected Object"
+msgstr "在选中对象上设置锚点"
+
+#: T0x0200024C
+msgid "Set Alias"
+msgstr "设置别名"
+
+#: T0x02000091
+msgid "Set Anchor at Selected Corner"
+msgstr "在选中角设置锚点"
+
+#: T0x02000099
+msgid "Set Anchor at X,Y"
+msgstr "在 X,Y 处设置锚点"
+
+#: T0x02000285
+msgid "Set Anchor at X,Y  Coordinate"
+msgstr "在 X,Y 坐标处设置锚点"
+
+#: T0x020000F1
+msgid "Set Directory"
+msgstr "设置目录"
+
+#: T0x020000B5 T0x02000285 T0x020002B8
+msgid "Set Grid"
+msgstr "设置网格"
+
+#: T0x0200021A
+msgid "Set Location"
+msgstr "设置位置"
+
+#: T0x02000099
+msgid "Set Marker Radius Vector to a  Line"
+msgstr "将标记半径矢量对齐到直线"
+
+#: T0x02000285
+msgid "Set Markers Relative  to Anchor"
+msgstr "设置标记相对锚点偏移"
+
+#: T0x02000099
+msgid "Set Markers Relative Offsets to Anchor"
+msgstr "设置标记相对锚点的偏移量"
+
+#: T0x02000285
+msgid "Set Origin"
+msgstr "设置原点"
+
+#: T0x020001C6
+msgid "Set the 'Library Directory' to the path containing the individual Concept Part Directories."
+msgstr "将“库目录”设为包含各个 Concept 器件目录的路径。"
+
+#: T0x02000152
+msgid "Setup File ( setup17.xml  )"
+msgstr "配置文件 (setup17.xml)"
+
+#: T0x0200021A
+msgid "Setup Form"
+msgstr "设置窗体"
+
+#: T0x02000285
+msgid "Shape Center"
+msgstr "形状中心"
+
+#: T0x02000285
+msgid "Shape Remove"
+msgstr "移除形状"
+
+#: T0x02000080 T0x0200009C
+msgid "Shapes"
+msgstr "形状"
+
+#: T0x020002B8
+msgid "Shift Selected Pins"
+msgstr "平移选中引脚"
+
+#: T0x020001C3
+msgid "Show"
+msgstr "显示"
+
+#: T0x020000C4
+msgid "Show All Labels"
+msgstr "显示所有标签"
+
+#: T0x0200023D
+msgid "Show All Terminals with Missing Pin Assignments"
+msgstr "显示所有未分配引脚的端子"
+
+#: T0x0200023D
+msgid "Show All Terminals with Missing Signal  Assignments"
+msgstr "显示所有未分配信号的端子"
+
+#: T0x0200023D
+msgid "Show Bank"
+msgstr "显示 Bank"
+
+#: T0x0200023D
+msgid "Show Direction Map"
+msgstr "显示方向映射"
+
+#: T0x0200029F
+msgid "Show Electrical Pins"
+msgstr "显示电气引脚"
+
+#: T0x0200029F
+msgid "Show Mechanical Pins"
+msgstr "显示机械引脚"
+
+#: T0x0200023D
+msgid "Show Pin Group Map"
+msgstr "显示引脚组映射"
+
+#: T0x0200023D
+msgid "Show Pin Swap Codes"
+msgstr "显示引脚交换代码"
+
+#: T0x0200023D
+msgid "Show Standard"
+msgstr "显示电平标准"
+
+#: T0x0200023D
+msgid "Show Symbol  Assignments"
+msgstr "显示符号分配"
+
+#: T0x0200023D
+msgid "Show Voltage Level"
+msgstr "显示电压等级"
+
+#: T0x02000064 T0x0200018F T0x020002BA
+msgid "Side Max"
+msgstr "侧宽(Side)最大值"
+
+#: T0x02000064 T0x0200018F T0x020002BA
+msgid "Side Min"
+msgstr "侧宽(Side)最小值"
+
+#: T0x02000064 T0x0200018F T0x020002BA
+msgid "Side Nom"
+msgstr "侧宽(Side)标称值"
+
+#: T0x020002B8
+msgid "Side Position"
+msgstr "所在边位置"
+
+#: T0x020000CF T0x02000135 T0x02000196
+msgid "Side User"
+msgstr "侧宽(Side)自定义值"
+
+#: T0x02000285
+msgid "Side View"
+msgstr "侧视图"
+
+#: T0x02000285
+msgid "Side View(s)"
+msgstr "侧视图"
+
+#: T0x0200017D
+msgid "Signal Name"
+msgstr "信号名"
+
+#: T0x020001E5
+msgid "Signal Name Changes"
+msgstr "信号名变更"
+
+#: T0x02000176
+msgid "Signal Name contains"
+msgstr "信号名包含"
+
+#: T0x0200015F
+msgid "Silk Line Width"
+msgstr "丝印线宽"
+
+#: T0x0200015F
+msgid "Silk Text Height Max"
+msgstr "丝印字高最大值"
+
+#: T0x0200015F
+msgid "Silk Text Height Min"
+msgstr "丝印字高最小值"
+
+#: T0x020001BF T0x02000204
+msgid "Silkscreen to Land Spacing"
+msgstr "丝印到焊盘间距"
+
+#: T0x020000B4
+msgid "Single Value"
+msgstr "单一值"
+
+#: T0x02000051
+msgid "Slash"
+msgstr "斜杠"
+
+#: T0x02000099
+msgid "Slice"
+msgstr "切割"
+
+#: T0x02000279
+msgid "Snap"
+msgstr "吸附"
+
+#: T0x02000285
+msgid "Snap to Grid"
+msgstr "吸附到网格"
+
+#: T0x02000064 T0x020000BF T0x020000CF
+msgid "Solder Mask Excess"
+msgstr "阻焊(Solder Mask)外扩"
+
+#: T0x0200018D T0x020001C3 T0x020002B8
+msgid "Sort"
+msgstr "排序"
+
+#: T0x0200018D
+msgid "Sort By"
+msgstr "排序依据"
+
+#: T0x0200018D
+msgid "Sort Symbol Data"
+msgstr "排序符号数据"
+
+#: T0x02000041
+msgid "Space"
+msgstr "空格"
+
+#: T0x020001CD
+msgid "Space Between"
+msgstr "间距"
+
+#: T0x020002C6
+msgid "Spread Sheet for Cross Reference of Symbols / Footprints"
+msgstr "符号/封装交叉引用电子表格"
+
+#: T0x0200001C T0x0200003C T0x02000077
+msgid "Square"
+msgstr "方形"
+
+#: T0x02000026
+msgid "Square Stack"
+msgstr "方形堆栈"
+
+#: T0x02000285
+msgid "Stack"
+msgstr "堆栈"
+
+#: T0x0200017D T0x020001C3 T0x020002B8
+msgid "Standard"
+msgstr "标准"
+
+#: T0x0200023B
+msgid "Standard Annotation using the Pin Number as the anchor."
+msgstr "以引脚号为锚点执行标准标注。"
+
+#: T0x020000B4
+msgid "Start"
+msgstr "起始"
+
+#: T0x020001C3
+msgid "Status bar"
+msgstr "状态栏"
+
+#: T0x0200021A
+msgid "Step Export Directory"
+msgstr "STEP 导出目录"
+
+#: T0x0200021A
+msgid "Step file extension"
+msgstr "STEP 文件扩展名"
+
+#: T0x020001C3
+msgid "Style"
+msgstr "样式"
+
+#: T0x02000030
+msgid "Styles"
+msgstr "样式"
+
+#: T0x0200015B
+msgid "Surface Mount"
+msgstr "表面贴装 (SMD)"
+
+#: T0x020001C3
+msgid "Swap FPGA Pins to Match Signal Positions"
+msgstr "交换 FPGA 引脚以匹配信号位置"
+
+#: T0x020001E5
+msgid "Swap Pins to Match Signal Names"
+msgstr "交换引脚以匹配信号名"
+
+#: T0x020001C3 T0x020002B8
+msgid "Swap Selected"
+msgstr "交换选中项"
+
+#: T0x020001DD
+msgid "Switch Row and Column Headers"
+msgstr "互换行标题与列标题"
+
+#: T0x020001C3 T0x0200020B
+msgid "Symbol"
+msgstr "符号"
+
+#: T0x0200021A T0x02000237 T0x02000299
+msgid "Symbol Builder"
+msgstr "符号生成器"
+
+#: T0x0200021A
+msgid "Symbol Column Name"
+msgstr "符号列名"
+
+#: T0x020001C3
+msgid "Symbol Creation Assistant"
+msgstr "符号创建向导"
+
+#: T0x0200021A
+msgid "Symbol Exports"
+msgstr "符号导出"
+
+#: T0x020000B5
+msgid "Symbol Fracture Assembly"
+msgstr "多部分符号组合"
+
+#: T0x020001ED
+msgid "Symbol Pin Comparison Report"
+msgstr "符号引脚比对报告"
+
+#: T0x020002B8
+msgid "Symbol Section"
+msgstr "符号分区"
+
+#: T0x02000030
+msgid "Symbol Style Editor"
+msgstr "符号样式编辑器"
+
+#: T0x020001C3
+msgid "Symbol Style Settings..."
+msgstr "符号样式设置..."
+
+#: T0x02000030 T0x0200027B
+msgid "Symbol Styles"
+msgstr "符号样式"
+
+#: T0x020001C3 T0x020002B8
+msgid "Symbol View"
+msgstr "符号视图"
+
+#: T0x020001C3
+msgid "Symbol from FPGA Compiler Report..."
+msgstr "从 FPGA 编译报告生成符号..."
+
+#: T0x020001C3
+msgid "Symbol from PDF..."
+msgstr "从 PDF 生成符号..."
+
+#: T0x020001C3
+msgid "Symbol from Text File..."
+msgstr "从文本文件生成符号..."
+
+#: T0x020001C3
+msgid "Symbol from UL"
+msgstr "从 UltraLibrarian 生成符号"
+
+#: T0x0200017D
+msgid "Symbol to Footprint Annotation"
+msgstr "符号到封装标注"
+
+#: T0x02000285
+msgid "Symbol to Footprint Compare"
+msgstr "符号与封装比对"
+
+#: T0x020001C3
+msgid "Symbol..."
+msgstr "符号..."
+
+#: T0x020001C3
+msgid "SymbolView"
+msgstr "符号视图"
+
+#: T0x02000080 T0x0200009C T0x02000104
+msgid "Symbols"
+msgstr "符号"
+
+#: T0x020000A4
+msgid "Symbols Libraries"
+msgstr "符号库"
+
+#: T0x02000254 T0x0200027B
+msgid "Synch Footprint Property(s) to PPT Table"
+msgstr "同步封装属性到 PPT 表"
+
+#: T0x02000254 T0x0200027B
+msgid "Synch Symbol Property(s) to PPT Table"
+msgstr "同步符号属性到 PPT 表"
+
+# ===== T =====
+
+#: T0x020000E7
+msgid "T 2"
+msgstr "T2"
+
+#: T0x02000034 T0x020000E7 T0x02000109
+msgid "T Thermal"
+msgstr "T 散热焊盘"
+
+#: T0x02000034
+msgid "T Thermal (Length / DY)"
+msgstr "T 散热焊盘 (长度 / DY)"
+
+#: T0x02000041
+msgid "Tab"
+msgstr "制表符"
+
+#: T0x020002C6
+msgid "Tab Seperated Value File"
+msgstr "制表符分隔文件 (TSV)"
+
+#: T0x020000AC
+msgid "Table / Pin Out Diagram"
+msgstr "表格 / 引脚图"
+
+#: T0x0200021A
+msgid "Table Headings"
+msgstr "表头"
+
+#: T0x02000051
+msgid "Target Column Name"
+msgstr "目标列名"
+
+#: T0x02000030
+msgid "Template"
+msgstr "模板"
+
+#: T0x02000024 T0x0200002C T0x02000034
+msgid "Terminal"
+msgstr "引脚端子"
+
+#: T0x020001C3
+msgid "Text File"
+msgstr "文本文件"
+
+#: T0x02000176
+msgid "Text String"
+msgstr "文本字符串"
+
+#: T0x0200022B
+msgid "These are the tasks you may need to perform to create your symbol. Select a task option"
+msgstr "以下是创建符号可能需要执行的步骤，请选择一项操作"
+
+#: T0x02000034 T0x020000E7
+msgid "Thermal"
+msgstr "散热焊盘"
+
+#: T0x020002B3
+msgid "Thermal ID Hole Max"
+msgstr "热风焊盘内径最大值"
+
+#: T0x020002B3
+msgid "Thermal ID Hole Min"
+msgstr "热风焊盘内径最小值"
+
+#: T0x020002B3
+msgid "Thermal ID Hole Nom"
+msgstr "热风焊盘内径标称值"
+
+#: T0x020002B3
+msgid "Thermal OD Hole Max"
+msgstr "热风焊盘外径最大值"
+
+#: T0x020002B3
+msgid "Thermal OD Hole Min"
+msgstr "热风焊盘外径最小值"
+
+#: T0x020002B3
+msgid "Thermal OD Hole Nom"
+msgstr "热风焊盘外径标称值"
+
+#: T0x020000FF T0x0200021E T0x0200022E
+msgid "Thermal Pad"
+msgstr "散热焊盘"
+
+#: T0x0200003E
+msgid "Thermal Pad Calculator"
+msgstr "散热焊盘计算器"
+
+#: T0x0200001D
+msgid "Thermal Pad Export Options"
+msgstr "散热焊盘导出选项"
+
+#: T0x02000168 T0x020001CA T0x02000230 T0x02000292
+msgid "Thermal Solder Excess"
+msgstr "散热焊盘阻焊外扩"
+
+#: T0x02000109
+msgid "Thermal Solder Excess (+/-)"
+msgstr "散热焊盘阻焊外扩 (+/-)"
+
+#: T0x0200003C
+msgid "Thickness"
+msgstr "厚度"
+
+#: T0x020001BF
+msgid "Thrml Paste Mask Reduce (%)"
+msgstr "散热焊盘钢网缩减 (%)"
+
+#: T0x020001BF
+msgid "Thrml Solder Mask Excess (+/-)"
+msgstr "散热焊盘阻焊外扩 (+/-)"
+
+#: T0x0200001D
+msgid "Through Hole Thermal Pad Export  Option"
+msgstr "通孔热风焊盘导出选项"
+
+#: T0x0200015B
+msgid "Thru Hole"
+msgstr "通孔插装 (THT)"
+
+#: T0x0200009F
+msgid "Thru Hole Wire Length"
+msgstr "通孔引线长度"
+
+#: T0x02000089 T0x020000F1
+msgid "To"
+msgstr "目标"
+
+#: T0x020001C3 T0x020001DD T0x020002B8
+msgid "To Lower"
+msgstr "转小写"
+
+#: T0x020001C3 T0x020001DD T0x020002B8
+msgid "To Upper"
+msgstr "转大写"
+
+#: T0x02000064 T0x0200018F T0x020002BA
+msgid "Toe Max"
+msgstr "外伸(Toe)最大值"
+
+#: T0x02000064 T0x0200018F T0x020002BA
+msgid "Toe Min"
+msgstr "外伸(Toe)最小值"
+
+#: T0x02000064 T0x0200018F T0x020002BA
+msgid "Toe Nom"
+msgstr "外伸(Toe)标称值"
+
+#: T0x020000CF T0x02000135 T0x02000196
+msgid "Toe User"
+msgstr "外伸(Toe)自定义值"
+
+#: T0x0200029F
+msgid "Toggle"
+msgstr "切换"
+
+#: T0x02000285
+msgid "Toggle Electrical / Mechanical"
+msgstr "切换电气 / 机械"
+
+#: T0x0200029F
+msgid "Toggle Electrical Mechanical Form"
+msgstr "切换电气/机械属性窗体"
+
+#: T0x0200029F
+msgid "Toggle Electrical Pins"
+msgstr "切换电气引脚"
+
+#: T0x0200029F
+msgid "Toggle Mechanical Pins"
+msgstr "切换机械引脚"
+
+#: T0x02000285
+msgid "Toggle Non-Propagated"
+msgstr "切换未关联引脚"
+
+#: T0x02000254 T0x0200027B
+msgid "Toggle Visible"
+msgstr "切换可见性"
+
+#: T0x020001C3
+msgid "Toolbars"
+msgstr "工具栏"
+
+#: T0x02000099
+msgid "Tools"
+msgstr "工具"
+
+#: T0x02000244
+msgid "Top"
+msgstr "顶部"
+
+#: T0x0200027C
+msgid "Top Bottom Space"
+msgstr "上下间距"
+
+#: T0x020000AC T0x0200016B
+msgid "Total Number of Rows"
+msgstr "总行数"
+
+#: T0x02000061
+msgid "Tri-State"
+msgstr "三态"
+
+#: T0x02000064
+msgid "Trim Under Body"
+msgstr "本体下方修剪"
+
+#: T0x02000235
+msgid "Turn Off Symbol Body Property"
+msgstr "隐藏符号本体属性"
+
+#: T0x02000235
+msgid "Turn Off Symbol Pin Label"
+msgstr "隐藏符号引脚标签"
+
+#: T0x02000235
+msgid "Turn On Instance Property Visibility Both Name and Value"
+msgstr "显示实例属性的名称和值"
+
+#: T0x020001C3
+msgid "Tutorial"
+msgstr "教程"
+
+# ===== U =====
+
+#: T0x020001C3
+msgid "UltraLibrarian"
+msgstr "UltraLibrarian"
+
+#: T0x020002B8
+msgid "Unassign All"
+msgstr "取消全部分配"
+
+#: T0x020001C3 T0x020002B8
+msgid "Unassign Pin(s)"
+msgstr "取消引脚分配"
+
+#: T0x02000091 T0x02000099 T0x020000F9 T0x0200012C
+msgid "Undo"
+msgstr "撤销"
+
+#: T0x02000285
+msgid "Undo Last"
+msgstr "撤销上一步"
+
+#: T0x020001B0
+msgid "Undo/Cancel Form"
+msgstr "撤销/取消窗体"
+
+#: T0x0200001C T0x02000024 T0x0200002C T0x02000034
+msgid "Units"
+msgstr "单位"
+
+#: T0x02000099 T0x02000220
+msgid "Unselect All"
+msgstr "取消全选"
+
+#: T0x020000F9
+msgid "Unselect All Objects"
+msgstr "取消选择所有对象"
+
+#: T0x02000099 T0x020001B8
+msgid "Unselect Pins"
+msgstr "取消选择引脚"
+
+#: T0x020002B8
+msgid "Up"
+msgstr "上移"
+
+#: T0x020000C4
+msgid "Update"
+msgstr "更新"
+
+#: T0x02000237 T0x02000299
+msgid "Update Available"
+msgstr "有可用更新"
+
+#: T0x0200023B
+msgid "Update Only - Annotate only if the field is empty."
+msgstr "仅更新 - 仅当字段为空时标注。"
+
+#: T0x02000254
+msgid "Update Properties from Style"
+msgstr "从样式更新属性"
+
+#: T0x020002B8
+msgid "Update Symbol Properties from Style"
+msgstr "从样式更新符号属性"
+
+#: T0x020001BF
+msgid "Use Base Units in Footprint/Padstack names"
+msgstr "在封装/焊盘堆栈名称中使用基本单位"
+
+#: T0x02000051
+msgid "Use Delimiter"
+msgstr "使用分隔符"
+
+#: T0x02000254 T0x0200027B
+msgid "Use PPT Template"
+msgstr "使用 PPT 模板"
+
+#: T0x02000135
+msgid "Use Settings"
+msgstr "使用设置"
+
+#: T0x02000174
+msgid "Use Symbol Creation Assistant to create symbol"
+msgstr "使用符号创建向导创建符号"
+
+#: T0x0200021A
+msgid "Use local configuration"
+msgstr "使用本地配置"
+
+#: T0x02000244
+msgid "Use the Pin Assignment Constraints (above)"
+msgstr "使用上述引脚分配约束"
+
+#: T0x020001C3
+msgid "User Guide"
+msgstr "用户指南"
+
+#: T0x02000127
+msgid "User Specified"
+msgstr "用户指定"
+
+#: T0x02000127
+msgid "User Specified Pad Size"
+msgstr "用户指定焊盘尺寸"
+
+# ===== V =====
+
+#: T0x020001C3 T0x020002B8
+msgid "Validate Data"
+msgstr "校验数据"
+
+#: T0x0200022B
+msgid "Validate Data for pin assignment"
+msgstr "校验用于引脚分配的数据"
+
+#: T0x020001C3
+msgid "Validate Pin Data"
+msgstr "校验引脚数据"
+
+#: T0x02000030 T0x020000C4 T0x02000254 T0x0200027B
+msgid "Value"
+msgstr "值"
+
+#: T0x02000111
+msgid "Variances were detected.  Uncheck to remove any variances.  Select GO."
+msgstr "检测到变体；取消勾选可移除对应变体，然后点击“执行”。"
+
+#: T0x02000285
+msgid "Variant  Editor"
+msgstr "变体编辑器"
+
+#: T0x0200015B
+msgid "Variant (Advanced)"
+msgstr "变体 (高级)"
+
+#: T0x020001B8 T0x02000281
+msgid "Variant Pad Stack(s)"
+msgstr "变体焊盘堆栈"
+
+#: T0x020000BF T0x020001E8
+msgid "Variation"
+msgstr "变体"
+
+#: T0x02000099
+msgid "Vector to Line (Radius)"
+msgstr "矢量对齐直线(半径)"
+
+#: T0x02000217
+msgid "Verbose Log File"
+msgstr "详细日志文件"
+
+#: T0x0200010D T0x02000234
+msgid "Verbose Log File - Log Input Line on Read"
+msgstr "详细日志文件 - 读取时记录输入行"
+
+#: T0x02000285
+msgid "Vert"
+msgstr "垂直"
+
+#: T0x02000099 T0x02000220
+msgid "Vertical"
+msgstr "垂直"
+
+#: T0x02000051
+msgid "Vertical Bar"
+msgstr "竖线"
+
+#: T0x0200003E
+msgid "Via Checker Board"
+msgstr "过孔棋盘格"
+
+#: T0x02000109 T0x020001CA T0x0200025D T0x02000292
+msgid "Via Hole Size"
+msgstr "过孔钻孔尺寸"
+
+#: T0x02000109 T0x020001CA
+msgid "Via Pad Size"
+msgstr "过孔焊盘尺寸"
+
+#: T0x0200025D T0x02000292
+msgid "Via Pad Size Bottom"
+msgstr "过孔底层焊盘尺寸"
+
+#: T0x0200025D T0x02000292
+msgid "Via Pad Size Top"
+msgstr "过孔顶层焊盘尺寸"
+
+#: T0x0200025D T0x02000292
+msgid "Via Paste Mask Bottom"
+msgstr "过孔底层钢网尺寸"
+
+#: T0x0200025D T0x02000292
+msgid "Via Paste Mask Top"
+msgstr "过孔顶层钢网尺寸"
+
+#: T0x0200025D T0x02000292
+msgid "Via Solder Mask Bottom"
+msgstr "过孔底层阻焊尺寸"
+
+#: T0x0200025D T0x02000292
+msgid "Via Solder Mask Top"
+msgstr "过孔顶层阻焊尺寸"
+
+#: T0x020001C3
+msgid "Videos"
+msgstr "视频"
+
+#: T0x0200024C
+msgid "View"
+msgstr "视图"
+
+#: T0x020001C3
+msgid "View Footprint"
+msgstr "查看封装"
+
+#: T0x020002AE
+msgid "View Log"
+msgstr "查看日志"
+
+#: T0x02000059 T0x02000080 T0x020000A5 T0x0200010D
+msgid "View Log File"
+msgstr "查看日志文件"
+
+#: T0x020001C3
+msgid "View PDFExtraction"
+msgstr "查看 PDF 提取"
+
+#: T0x02000285
+msgid "View STEP"
+msgstr "查看 STEP"
+
+#: T0x020001C3
+msgid "View ScratchPad"
+msgstr "查看暂存表"
+
+#: T0x02000217
+msgid "View Script File"
+msgstr "查看脚本文件"
+
+#: T0x0200020B
+msgid "View Selection Form"
+msgstr "视图选择窗体"
+
+#: T0x020001C3
+msgid "View Symbol Data"
+msgstr "查看符号数据"
+
+#: T0x0200016F
+msgid "ViewLog"
+msgstr "查看日志"
+
+#: T0x020001C3
+msgid "Viewlog"
+msgstr "查看日志"
+
+#: T0x0200002E T0x02000030 T0x020000B5 T0x02000254
+msgid "Visibility"
+msgstr "可见性"
+
+#: T0x02000235
+msgid "Visibility  Form"
+msgstr "可见性窗体"
+
+#: T0x0200017D T0x020002B8
+msgid "Voltage"
+msgstr "电压"
+
+#: T0x020002B8
+msgid "Voltage Level"
+msgstr "电压等级"
+
+# ===== W / X / Y / Z =====
+
+#: T0x020000E7
+msgid "W 2"
+msgstr "W2"
+
+#: T0x02000034 T0x020000E7 T0x02000109
+msgid "W Thermal"
+msgstr "W 散热焊盘"
+
+#: T0x02000034
+msgid "W Thermal (Width / DX)"
+msgstr "W 散热焊盘 (宽度 / DX)"
+
+#: T0x02000114
+msgid "Water Mark Editor"
+msgstr "水印编辑器"
+
+#: T0x02000227
+msgid "Web Browser Display"
+msgstr "网页浏览器显示"
+
+#: T0x02000237 T0x02000299
+msgid "Welcome!"
+msgstr "欢迎使用！"
+
+#: T0x02000045 T0x02000291
+msgid "What's New"
+msgstr "更新内容"
+
+#: T0x02000237
+msgid "What's New in EDABuilder?"
+msgstr "EDABuilder 有哪些新功能？"
+
+#: T0x02000299
+msgid "What's New in OrCAD Library Builder"
+msgstr "OrCAD Library Builder 有哪些新功能"
+
+#: T0x020001C3
+msgid "Width"
+msgstr "宽度"
+
+#: T0x02000099 T0x02000285
+msgid "Windows Calculator"
+msgstr "Windows 计算器"
+
+#: T0x0200018D
+msgid "Within Current Order Sort by"
+msgstr "在当前顺序内排序依据"
+
+#: T0x02000099 T0x02000285
+msgid "X / Y"
+msgstr "X / Y"
+
+#: T0x020000CF T0x02000135 T0x02000196
+msgid "X User"
+msgstr "X 自定义值"
+
+#: T0x020001FD
+msgid "X User (DX of Pad)"
+msgstr "X 自定义值 (焊盘 DX)"
+
+#: T0x020000CF T0x02000196
+msgid "X2 User"
+msgstr "X2 自定义值"
+
+#: T0x020001FD
+msgid "X2 User (DX of Slot)"
+msgstr "X2 自定义值 (槽孔 DX)"
+
+#: T0x020001D5
+msgid "Xilinx File"
+msgstr "Xilinx 文件"
+
+#: T0x020000CF T0x02000135 T0x02000196
+msgid "Y User"
+msgstr "Y 自定义值"
+
+#: T0x020001FD
+msgid "Y User (DY of Pad)"
+msgstr "Y 自定义值 (焊盘 DY)"
+
+#: T0x020000CF T0x02000196
+msgid "Y2 User"
+msgstr "Y2 自定义值"
+
+#: T0x020001FD
+msgid "Y2 User (DY of Slot)"
+msgstr "Y2 自定义值 (槽孔 DY)"
+
+#: T0x0200010C
+msgid "You can still use the software to create new symbols and footprints if you do not migrate."
+msgstr "即使不迁移，您仍可使用本软件创建新符号和封装。"
+
+#: T0x02000045 T0x02000291
+msgid "Your current version:"
+msgstr "当前版本："
+
+#: T0x02000061
+msgid "Zero-length"
+msgstr "零长度"
+
+#: T0x020000B5
+msgid "Zoom"
+msgstr "缩放"
+
+#: T0x020000B5 T0x020001C3
+msgid "Zoom Area"
+msgstr "区域缩放"
+
+#: T0x020000B5
+msgid "Zoom Commands"
+msgstr "缩放命令"
+
+#: T0x02000099 T0x020000B5
+msgid "Zoom In"
+msgstr "放大"
+
+#: T0x02000099 T0x020000B5 T0x02000285
+msgid "Zoom Out"
+msgstr "缩小"
+
+#: T0x020001C3
+msgid "ZoomIn"
+msgstr "放大"
+
+#: T0x020001C3
+msgid "ZoomOut"
+msgstr "缩小"
+
+#: T0x02000246
+msgid "collapse"
+msgstr "折叠"
+
+#: T0x02000109 T0x020001CA T0x02000230 T0x02000292
+msgid "columns"
+msgstr "列"
+
+#: T0x02000091 T0x02000220
+msgid "pad top"
+msgstr "顶层焊盘"
+
+#: T0x02000091 T0x02000220
+msgid "paste mask top"
+msgstr "顶层钢网"
+
+#: T0x02000109 T0x020001CA T0x02000230 T0x02000292
+msgid "rows"
+msgstr "行"
+
+#: T0x02000091 T0x02000220
+msgid "solder mask top"
+msgstr "顶层阻焊"
+
+#: T0x020000DE
+msgid "x’s pin pitch left"
+msgstr "左侧 X 引脚间距"
+
+#: T0x020000DE
+msgid "x’s pin pitch right"
+msgstr "右侧 X 引脚间距"
+
+#: T0x020001C3
+msgid "zoomFit"
+msgstr "适应窗口"

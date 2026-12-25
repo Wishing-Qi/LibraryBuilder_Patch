@@ -34,4 +34,10 @@ if (Test-Path $pd0) {
     Write-Output "Removed PD0.dll"
 }
 
+$po = Join-Path $TargetDir 'zh-CN.po'
+if (Test-Path $po) {
+    Remove-Item -Path $po -Force
+    Write-Output "Removed zh-CN.po"
+}
+
 Write-Output "Restore completed successfully."

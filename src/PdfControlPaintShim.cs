@@ -7,10 +7,12 @@ using System.Data;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
+using System.IO;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -33,7 +35,11 @@ using System.Windows.Forms;
 [assembly: TypeForwardedTo(typeof(pd0::Builder.PDF.Core.DrawLine))]
 [assembly: TypeForwardedTo(typeof(pd0::Builder.PDF.Core.PDFFindInfo))]
 [assembly: TypeForwardedTo(typeof(pd0::Builder.PDF.Core.Template))]
+#if !PATCH_PDF_RENDER_AND_ZOOM && !PATCH_PDF_AUTO_TABLE
+[assembly: TypeForwardedTo(typeof(pd0::Builder.PDF.Core.PDFExtractor))]
+#endif
 
+#if PATCH_PDF_MULTI_MONITOR
 namespace System.Windows.Forms
 {
     public static class ControlPaint
@@ -280,8 +286,6 @@ namespace System.Windows.Forms
             }
         }
 
-        private static Control _lastCanvas;
-
         private struct Candidate
         {
             public IntPtr Hwnd;
@@ -289,72 +293,6 @@ namespace System.Windows.Forms
             public int Priority; // 4=preferred canvas, 3=other canvas, 2=preferred ctrl, 1=other ctrl, 0=owned dialog
             public int Depth;
             public long Area;
-        }
-
-        private static Form GetPreferredForm()
-        {
-            Form f = Form.ActiveForm;
-            while (f != null && f.Owner != null) f = f.Owner;
-            if (f != null && f.IsMdiContainer && f.ActiveMdiChild != null) f = f.ActiveMdiChild;
-            return f;
-        }
-
-        internal static PictureBox FindPdfPictureBox()
-        {
-            PictureBox cached = _lastCanvas as PictureBox;
-            if (cached != null && !cached.IsDisposed && cached.Visible && cached.IsHandleCreated && cached.Parent is Panel)
-            {
-                return cached;
-            }
-
-            Form preferred = GetPreferredForm();
-            PictureBox found = FindPictureBoxInForm(preferred);
-            if (found != null)
-            {
-                _lastCanvas = found;
-                return found;
-            }
-
-            FormCollection forms = Application.OpenForms;
-            for (int i = forms.Count - 1; i >= 0; i--)
-            {
-                Form f = forms[i];
-                if (f == null || f == preferred || !f.Visible || !f.IsHandleCreated || f.Owner != null) continue;
-                found = FindPictureBoxInForm(f);
-                if (found != null)
-                {
-                    _lastCanvas = found;
-                    return found;
-                }
-            }
-
-            return null;
-        }
-
-        private static PictureBox FindPictureBoxInForm(Control root)
-        {
-            if (root == null || !root.Visible || !root.IsHandleCreated) return null;
-
-            Form f = root as Form;
-            if (f != null && f.IsMdiContainer && f.ActiveMdiChild != null)
-            {
-                PictureBox inMdi = FindPictureBoxInForm(f.ActiveMdiChild);
-                if (inMdi != null) return inMdi;
-            }
-
-            PictureBox pb = root as PictureBox;
-            if (pb != null && pb.Parent is Panel) return pb;
-
-            Control.ControlCollection children = root.Controls;
-            for (int i = 0; i < children.Count; i++)
-            {
-                Control child = children[i];
-                if (child == null || !child.Visible) continue;
-                PictureBox found = FindPictureBoxInForm(child);
-                if (found != null) return found;
-            }
-
-            return null;
         }
 
         internal static void DrawTableOverlay(PictureBox pic, List<pd0::Builder.PDF.Core.DrawLine> lines)
@@ -439,9 +377,9 @@ namespace System.Windows.Forms
                 Math.Max(y1, y2));
             target.Inflate(2, 2);
 
-            Form preferred = GetPreferredForm();
+            Form preferred = Builder.PDF.Core.PdfUiLookup.GetPreferredForm();
 
-            Control cached = _lastCanvas;
+            Control cached = Builder.PDF.Core.PdfUiLookup._lastCanvas;
             if (cached != null && !cached.IsDisposed && cached.Visible && cached.IsHandleCreated)
             {
                 Form topForm = cached.FindForm();
@@ -462,7 +400,7 @@ namespace System.Windows.Forms
                 {
                     if (best.Control != null && (best.Control is PictureBox || best.Control is UserControl || best.Control.Controls.Count == 0))
                     {
-                        _lastCanvas = best.Control;
+                        Builder.PDF.Core.PdfUiLookup._lastCanvas = best.Control;
                     }
                     return best.Hwnd;
                 }
@@ -477,7 +415,7 @@ namespace System.Windows.Forms
 
             if (best.Control != null && (best.Control is PictureBox || best.Control is UserControl || best.Control.Controls.Count == 0))
             {
-                _lastCanvas = best.Control;
+                Builder.PDF.Core.PdfUiLookup._lastCanvas = best.Control;
             }
 
             return best.Hwnd;
@@ -551,15 +489,91 @@ namespace System.Windows.Forms
         }
     }
 }
+#endif
 
 namespace Builder.PDF.Core
 {
+#if PATCH_PDF_MULTI_MONITOR || PATCH_PDF_RENDER_AND_ZOOM || PATCH_PDF_AUTO_TABLE
+    internal static class PdfUiLookup
+    {
+        internal static Control _lastCanvas;
+
+        internal static Form GetPreferredForm()
+        {
+            Form f = Form.ActiveForm;
+            while (f != null && f.Owner != null) f = f.Owner;
+            if (f != null && f.IsMdiContainer && f.ActiveMdiChild != null) f = f.ActiveMdiChild;
+            return f;
+        }
+
+        internal static PictureBox FindPdfPictureBox()
+        {
+            PictureBox cached = _lastCanvas as PictureBox;
+            if (cached != null && !cached.IsDisposed && cached.Visible && cached.IsHandleCreated && cached.Parent is Panel)
+            {
+                return cached;
+            }
+
+            Form preferred = GetPreferredForm();
+            PictureBox found = FindPictureBoxInForm(preferred);
+            if (found != null)
+            {
+                _lastCanvas = found;
+                return found;
+            }
+
+            FormCollection forms = Application.OpenForms;
+            for (int i = forms.Count - 1; i >= 0; i--)
+            {
+                Form f = forms[i];
+                if (f == null || f == preferred || !f.Visible || !f.IsHandleCreated || f.Owner != null) continue;
+                found = FindPictureBoxInForm(f);
+                if (found != null)
+                {
+                    _lastCanvas = found;
+                    return found;
+                }
+            }
+
+            return null;
+        }
+
+        private static PictureBox FindPictureBoxInForm(Control root)
+        {
+            if (root == null || !root.Visible || !root.IsHandleCreated) return null;
+
+            Form f = root as Form;
+            if (f != null && f.IsMdiContainer && f.ActiveMdiChild != null)
+            {
+                PictureBox inMdi = FindPictureBoxInForm(f.ActiveMdiChild);
+                if (inMdi != null) return inMdi;
+            }
+
+            PictureBox pb = root as PictureBox;
+            if (pb != null && pb.Parent is Panel) return pb;
+
+            Control.ControlCollection children = root.Controls;
+            for (int i = 0; i < children.Count; i++)
+            {
+                Control child = children[i];
+                if (child == null || !child.Visible) continue;
+                PictureBox found = FindPictureBoxInForm(child);
+                if (found != null) return found;
+            }
+
+            return null;
+        }
+    }
+#endif
+
+#if PATCH_PDF_RENDER_AND_ZOOM || PATCH_PDF_AUTO_TABLE
     public class PDFExtractor
     {
         private static readonly FieldInfo _fpdfPageField =
             typeof(pd0::Builder.PDF.Core.PDFExtractor).GetField("fpdf_page", BindingFlags.NonPublic | BindingFlags.Instance);
 
         private readonly pd0::Builder.PDF.Core.PDFExtractor _inner;
+#if PATCH_PDF_RENDER_AND_ZOOM
         private Bitmap _cacheBmp;
         private int _cacheW;
         private int _cacheH;
@@ -571,6 +585,7 @@ namespace Builder.PDF.Core
         private int _viewH;
         private bool _zoomPending;
         private System.Windows.Forms.Timer _zoomTimer;
+#endif
 
         public PDFExtractor(Builder.Base.db.dbTop pTop)
         {
@@ -583,6 +598,7 @@ namespace Builder.PDF.Core
         public double PdfWidth => _inner.PdfWidth;
         public double PdfHeight => _inner.PdfHeight;
 
+#if PATCH_PDF_RENDER_AND_ZOOM
         private void InvalidateCache()
         {
             _zoomPending = false;
@@ -667,9 +683,17 @@ namespace Builder.PDF.Core
         public List<pd0::Builder.PDF.Core.DrawLine> CreateGraphicLinesForTable()
         {
             List<pd0::Builder.PDF.Core.DrawLine> lines = _inner.CreateGraphicLinesForTable();
+#if PATCH_PDF_RENDER_AND_ZOOM
             NormalizeTableLines(lines);
+#endif
             return lines;
         }
+#endif
+
+#if !PATCH_PDF_RENDER_AND_ZOOM
+        public List<pd0::Builder.PDF.Core.DrawLine> CreateGraphicLinesForTable()
+            => _inner.CreateGraphicLinesForTable();
+#endif
 
         public void SelectArea(Point point) => _inner.SelectArea(point);
         public bool DeleteArea(Point point) => _inner.DeleteArea(point);
@@ -682,6 +706,7 @@ namespace Builder.PDF.Core
         public bool ClearTable(string pageName) => _inner.ClearTable(pageName);
         public bool ClearTable() => _inner.ClearTable();
         public string handleSelectText(Point start, Point end) => _inner.handleSelectText(start, end);
+#if PATCH_PDF_AUTO_TABLE
         private object _ownerHolder;
         private FieldInfo _ownerDataField;
 
@@ -744,7 +769,7 @@ namespace Builder.PDF.Core
         {
             if (_ownerHolder == null || _ownerDataField == null)
             {
-                Control start = ControlPaint.FindPdfPictureBox();
+                Control start = PdfUiLookup.FindPdfPictureBox();
                 if (start != null)
                 {
                     TryFindOwnerExtractionData(start, this, out _ownerHolder, out _ownerDataField);
@@ -770,6 +795,9 @@ namespace Builder.PDF.Core
             }
             return true;
         }
+#else
+        public bool CreateTable(Point start, Point end, bool manual) => _inner.CreateTable(start, end, manual);
+#endif
         public bool handleHorizontalCut(Point start) => _inner.handleHorizontalCut(start);
         public bool handleVerticalCut(Point start) => _inner.handleVerticalCut(start);
         public void FindClose() => _inner.FindClose();
@@ -778,31 +806,41 @@ namespace Builder.PDF.Core
 
         public bool openPdfFile(string fileName)
         {
+#if PATCH_PDF_RENDER_AND_ZOOM
             InvalidateCache();
+#endif
             return _inner.openPdfFile(fileName);
         }
 
         public void selectPage(int pageIndex)
         {
+#if PATCH_PDF_RENDER_AND_ZOOM
             InvalidateCache();
+#endif
             _inner.selectPage(pageIndex);
         }
 
         public bool nextPage()
         {
+#if PATCH_PDF_RENDER_AND_ZOOM
             InvalidateCache();
+#endif
             return _inner.nextPage();
         }
 
         public bool prevPage()
         {
+#if PATCH_PDF_RENDER_AND_ZOOM
             InvalidateCache();
+#endif
             return _inner.prevPage();
         }
 
         public bool goToPage(int page)
         {
+#if PATCH_PDF_RENDER_AND_ZOOM
             InvalidateCache();
+#endif
             return _inner.goToPage(page);
         }
 
@@ -811,6 +849,7 @@ namespace Builder.PDF.Core
         public bool GenerateRowsAndColsInTable(bool bySpacing, bool byNumber, string rows, string cols)
             => _inner.GenerateRowsAndColsInTable(bySpacing, byNumber, rows, cols);
 
+#if PATCH_PDF_AUTO_TABLE
         private static readonly FieldInfo _pageDBViewField =
             typeof(pd0::Builder.PDF.Core.PDFExtractor).GetField("pageDBView", BindingFlags.NonPublic | BindingFlags.Instance);
 
@@ -832,12 +871,17 @@ namespace Builder.PDF.Core
             }
             return _inner.OptimizeRowsAndColsInTable(optimizeHorizontal, optimizeVertical);
         }
+#else
+        public bool OptimizeRowsAndColsInTable(bool optimizeHorizontal, bool optimizeVertical)
+            => _inner.OptimizeRowsAndColsInTable(optimizeHorizontal, optimizeVertical);
+#endif
 
         public string GetWaterMarkText() => _inner.GetWaterMarkText();
         public void BuildWaterMarkTable(string watermarkText, Builder.Base.db.dbTop pTop)
             => _inner.BuildWaterMarkTable(watermarkText, pTop);
         public void extractData(pd0::Builder.PDF.Core.PDFExtractionData pdfData) => _inner.extractData(pdfData);
 
+#if PATCH_PDF_RENDER_AND_ZOOM
         public void UpdateViewPixelSize(int x, int y)
         {
             int oldW = _viewW;
@@ -848,7 +892,7 @@ namespace Builder.PDF.Core
 
             if (x <= 0 || y <= 0) return;
 
-            PictureBox pic = ControlPaint.FindPdfPictureBox();
+            PictureBox pic = PdfUiLookup.FindPdfPictureBox();
             Panel panel = pic != null ? pic.Parent as Panel : null;
             if (pic != null && panel != null)
             {
@@ -907,7 +951,7 @@ namespace Builder.PDF.Core
         {
             if (_zoomTimer != null) _zoomTimer.Stop();
             _zoomPending = false;
-            PictureBox pic = ControlPaint.FindPdfPictureBox();
+            PictureBox pic = PdfUiLookup.FindPdfPictureBox();
             if (pic != null && !pic.IsDisposed && pic.Visible)
             {
                 pic.Invalidate();
@@ -1208,7 +1252,7 @@ namespace Builder.PDF.Core
                 }
 
                 Rectangle vis = clip;
-                PictureBox pic = ControlPaint.FindPdfPictureBox();
+                PictureBox pic = PdfUiLookup.FindPdfPictureBox();
                 Panel panel = pic != null ? pic.Parent as Panel : null;
                 if (pic != null && panel != null)
                 {
@@ -1252,6 +1296,10 @@ namespace Builder.PDF.Core
 
             DrawTableOverlayOnGraphics(graphics, CreateGraphicLinesForTable(), clip);
         }
+#else
+        public void UpdateViewPixelSize(int x, int y) => _inner.UpdateViewPixelSize(x, y);
+        public void renderPage(Graphics graphics) => _inner.renderPage(graphics);
+#endif
 
         public static void manualTable(Builder.Base.db.dbView pPage, int x1, int y1, int x2, int y2)
             => pd0::Builder.PDF.Core.PDFExtractor.manualTable(pPage, x1, y1, x2, y2);
@@ -1259,7 +1307,9 @@ namespace Builder.PDF.Core
         public static Builder.Base.db.dbPath createHorizontalCut(int x1, int y1, Builder.Base.db.dbView pPage)
             => pd0::Builder.PDF.Core.PDFExtractor.createHorizontalCut(x1, y1, pPage);
     }
+#endif
 
+#if PATCH_PDF_AUTO_TABLE
     public static class AutoTableOptimizer
     {
         private struct LabelBox
@@ -2199,11 +2249,15 @@ namespace Builder.PDF.Core
             }
         }
     }
+#endif
 
+#if PATCH_GRID_DOUBLE_BUFFER || PATCH_SCRATCHPAD_DELETE_COL || PATCH_SCRATCHPAD_HIDE_PINGROUP || PATCH_TABLE_AUTO_WIDTH || PATCH_FOOTPRINT_LAYOUT || PATCH_CANVAS_DOUBLE_BUFFER || PATCH_LOCALIZATION
     public static class DoubleBufferPatch
     {
+#if PATCH_GRID_DOUBLE_BUFFER
         private static readonly PropertyInfo _doubleBufferedProp =
             typeof(Control).GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic);
+#endif
         private static readonly ConditionalWeakTable<Control, object> _seen =
             new ConditionalWeakTable<Control, object>();
         private static readonly object _marker = new object();
@@ -2215,6 +2269,9 @@ namespace Builder.PDF.Core
             if (Interlocked.Exchange(ref _installed, 1) != 0) return;
             try
             {
+#if PATCH_LOCALIZATION
+                LocalizationPatch.Initialize();
+#endif
                 Application.Idle += OnApplicationIdle;
                 ApplyToOpenForms();
             }
@@ -2224,11 +2281,13 @@ namespace Builder.PDF.Core
         private static void OnApplicationIdle(object sender, EventArgs e)
         {
             ApplyToOpenForms();
+#if PATCH_LOCALIZATION
+            LocalizationPatch.FlushMissingIfDirty();
+#endif
         }
 
         public static void ApplyToOpenForms()
         {
-            if (_doubleBufferedProp == null) return;
             try
             {
                 FormCollection forms = Application.OpenForms;
@@ -2236,10 +2295,25 @@ namespace Builder.PDF.Core
                 {
                     Form f = forms[i];
                     if (f == null || f.IsDisposed) continue;
-                    if (f.MainMenuStrip != null) ScratchPadPatch.PatchToolStrip(f.MainMenuStrip);
+                    if (f.MainMenuStrip != null)
+                    {
+#if PATCH_SCRATCHPAD_DELETE_COL
+                        ScratchPadPatch.PatchToolStrip(f.MainMenuStrip);
+#endif
+#if PATCH_LOCALIZATION
+                        LocalizationPatch.TranslateToolStrip(f.MainMenuStrip);
+#endif
+                    }
                     EnsurePatched(f);
+#if PATCH_SCRATCHPAD_HIDE_PINGROUP || PATCH_TABLE_AUTO_WIDTH
+                    ScratchPadPatch.EnsurePatched(f);
+#endif
+#if PATCH_FOOTPRINT_LAYOUT
                     FootprintLayoutPatch.EnsurePatched(f);
+#endif
+#if PATCH_CANVAS_DOUBLE_BUFFER
                     CanvasDoubleBufferPatch.EnsurePatched(f);
+#endif
                     if (f.IsMdiContainer)
                     {
                         Form[] children = f.MdiChildren;
@@ -2248,10 +2322,25 @@ namespace Builder.PDF.Core
                             Form child = children[k];
                             if (child != null && !child.IsDisposed)
                             {
-                                if (child.MainMenuStrip != null) ScratchPadPatch.PatchToolStrip(child.MainMenuStrip);
+                                if (child.MainMenuStrip != null)
+                                {
+#if PATCH_SCRATCHPAD_DELETE_COL
+                                    ScratchPadPatch.PatchToolStrip(child.MainMenuStrip);
+#endif
+#if PATCH_LOCALIZATION
+                                    LocalizationPatch.TranslateToolStrip(child.MainMenuStrip);
+#endif
+                                }
                                 EnsurePatched(child);
+#if PATCH_SCRATCHPAD_HIDE_PINGROUP || PATCH_TABLE_AUTO_WIDTH
+                                ScratchPadPatch.EnsurePatched(child);
+#endif
+#if PATCH_FOOTPRINT_LAYOUT
                                 FootprintLayoutPatch.EnsurePatched(child);
+#endif
+#if PATCH_CANVAS_DOUBLE_BUFFER
                                 CanvasDoubleBufferPatch.EnsurePatched(child);
+#endif
                             }
                         }
                     }
@@ -2267,17 +2356,37 @@ namespace Builder.PDF.Core
             if (_seen.TryGetValue(root, out dummy)) return;
             _seen.Add(root, _marker);
 
+#if PATCH_LOCALIZATION
+            LocalizationPatch.TranslateControl(root);
+#endif
             try { root.ControlAdded += OnControlAdded; } catch { }
             try
             {
-                if (root.ContextMenuStrip != null) ScratchPadPatch.PatchToolStrip(root.ContextMenuStrip);
+                if (root.ContextMenuStrip != null)
+                {
+#if PATCH_SCRATCHPAD_DELETE_COL
+                    ScratchPadPatch.PatchToolStrip(root.ContextMenuStrip);
+#endif
+#if PATCH_LOCALIZATION
+                    LocalizationPatch.TranslateToolStrip(root.ContextMenuStrip);
+#endif
+                }
                 root.ContextMenuStripChanged += OnContextMenuStripChanged;
                 ToolStrip ts = root as ToolStrip;
-                if (ts != null) ScratchPadPatch.PatchToolStrip(ts);
+                if (ts != null)
+                {
+#if PATCH_SCRATCHPAD_DELETE_COL
+                    ScratchPadPatch.PatchToolStrip(ts);
+#endif
+#if PATCH_LOCALIZATION
+                    LocalizationPatch.TranslateToolStrip(ts);
+#endif
+                }
             }
             catch { }
 
-            if (ShouldDoubleBuffer(root))
+#if PATCH_GRID_DOUBLE_BUFFER
+            if (_doubleBufferedProp != null && ShouldDoubleBuffer(root))
             {
                 try
                 {
@@ -2288,6 +2397,7 @@ namespace Builder.PDF.Core
                 }
                 catch { }
             }
+#endif
 
             try
             {
@@ -2313,20 +2423,40 @@ namespace Builder.PDF.Core
             Control c = sender as Control;
             if (c != null && c.ContextMenuStrip != null)
             {
+#if PATCH_SCRATCHPAD_DELETE_COL
                 ScratchPadPatch.PatchToolStrip(c.ContextMenuStrip);
+#endif
+#if PATCH_LOCALIZATION
+                LocalizationPatch.TranslateToolStrip(c.ContextMenuStrip);
+#endif
             }
         }
 
+#if PATCH_GRID_DOUBLE_BUFFER
         private static bool ShouldDoubleBuffer(Control c)
         {
             return (c is DataGridView) || (c is ListView);
         }
+#endif
     }
+#endif
 
+#if PATCH_SCRATCHPAD_DELETE_COL || PATCH_SCRATCHPAD_HIDE_PINGROUP || PATCH_TABLE_AUTO_WIDTH
     public static class ScratchPadPatch
     {
         private const int ScratchPadTypeToken = 0x020001DD;
         private const int ScratchPadGridFieldToken = 0x04000AC0;
+        private static readonly object _marker = new object();
+
+#if PATCH_TABLE_AUTO_WIDTH
+        private const int SymbolViewTypeToken = 0x020002B8;
+        private const int SymbolViewGridFieldToken = 0x04001203;
+#endif
+#if PATCH_SCRATCHPAD_DELETE_COL || PATCH_SCRATCHPAD_HIDE_PINGROUP
+        private const string PinGroupPropertyName = "PDF_PinGroup";
+        private static readonly string[] NegatePropKeys = new string[] { "CellsToNegate", "CELLS_TO_NEGATE" };
+#endif
+#if PATCH_SCRATCHPAD_DELETE_COL
         private const int SaveUndoMethodToken = 0x0600134C;
         private const int AfterChangeMethodToken = 0x06001345;
         private const int DeleteColHandlerA = 0x060011E6;
@@ -2340,8 +2470,535 @@ namespace Builder.PDF.Core
             ?? typeof(ToolStripItem).GetField("EventClick", BindingFlags.Static | BindingFlags.NonPublic);
         private static readonly ConditionalWeakTable<ToolStripItem, object> _patchedItems =
             new ConditionalWeakTable<ToolStripItem, object>();
-        private static readonly object _marker = new object();
+#endif
+#if PATCH_SCRATCHPAD_HIDE_PINGROUP
+        private static bool AlignScratchPadTableColumns(DataGridView grid)
+        {
+            if (grid == null || grid.IsDisposed || grid.AutoGenerateColumns || grid.Columns.Count == 0)
+                return false;
+            if (!string.Equals(grid.Columns[0].DataPropertyName, PinGroupPropertyName, StringComparison.OrdinalIgnoreCase))
+                return false;
 
+            DataTable dt = grid.DataSource as DataTable;
+            if (dt == null || dt.Columns.Count == 0)
+                return false;
+
+            int boundCount = 0;
+            while (boundCount < grid.Columns.Count && !string.IsNullOrEmpty(grid.Columns[boundCount].DataPropertyName))
+            {
+                boundCount++;
+            }
+            if (boundCount == 0) return false;
+
+            bool aligned = dt.Columns.Count >= boundCount;
+            if (aligned)
+            {
+                for (int i = 0; i < boundCount; i++)
+                {
+                    if (!string.Equals(dt.Columns[i].ColumnName, grid.Columns[i].DataPropertyName, StringComparison.OrdinalIgnoreCase))
+                    {
+                        aligned = false;
+                        break;
+                    }
+                }
+            }
+            if (aligned) return false;
+
+            bool anyMatch = false;
+            for (int i = 0; i < boundCount; i++)
+            {
+                if (dt.Columns.Contains(grid.Columns[i].DataPropertyName))
+                {
+                    anyMatch = true;
+                    break;
+                }
+            }
+            if (!anyMatch) return false;
+
+            Dictionary<string, int> oldOrd = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < dt.Columns.Count; i++)
+            {
+                oldOrd[dt.Columns[i].ColumnName] = i;
+            }
+
+            for (int i = 0; i < boundCount; i++)
+            {
+                string prop = grid.Columns[i].DataPropertyName;
+                DataColumn dc = dt.Columns.Contains(prop) ? dt.Columns[prop] : dt.Columns.Add(prop, typeof(string));
+                if (dc.Ordinal != i) dc.SetOrdinal(i);
+            }
+
+            Dictionary<int, int> ordMap = new Dictionary<int, int>();
+            foreach (KeyValuePair<string, int> kv in oldOrd)
+            {
+                DataColumn dc = dt.Columns[kv.Key];
+                if (dc != null) ordMap[kv.Value] = dc.Ordinal;
+            }
+
+            for (int k = 0; k < NegatePropKeys.Length; k++)
+            {
+                string key = NegatePropKeys[k];
+                Dictionary<int, List<int>> neg = dt.ExtendedProperties[key] as Dictionary<int, List<int>>;
+                if (neg == null) continue;
+                Dictionary<int, List<int>> updated = new Dictionary<int, List<int>>();
+                foreach (KeyValuePair<int, List<int>> kv in neg)
+                {
+                    int newKey;
+                    if (ordMap.TryGetValue(kv.Key, out newKey))
+                        updated[newKey] = kv.Value;
+                }
+                dt.ExtendedProperties[key] = updated;
+            }
+
+            return true;
+        }
+#endif
+
+#if PATCH_SCRATCHPAD_HIDE_PINGROUP || PATCH_TABLE_AUTO_WIDTH
+        private sealed class GridLayoutState
+        {
+#if PATCH_TABLE_AUTO_WIDTH
+            public object LastSizedDataSource;
+            public int LastSizedRowCount;
+            public bool HasSizedOnce;
+            public bool Applying;
+            public bool ApplyMinHeaderFloor;
+            public readonly HashSet<int> ExpandedHiddenCols = new HashSet<int>();
+#endif
+            public bool IsScratchPad;
+        }
+
+        private static readonly ConditionalWeakTable<Form, object> _patchedForms =
+            new ConditionalWeakTable<Form, object>();
+        private static readonly ConditionalWeakTable<DataGridView, GridLayoutState> _gridStates =
+            new ConditionalWeakTable<DataGridView, GridLayoutState>();
+
+        public static void EnsurePatched(Form form)
+        {
+            if (form == null || form.IsDisposed) return;
+            try
+            {
+                int tok = form.GetType().MetadataToken;
+                bool isScratchPad;
+                int fieldToken;
+                if (tok == ScratchPadTypeToken)
+                {
+                    isScratchPad = true;
+                    fieldToken = ScratchPadGridFieldToken;
+                }
+#if PATCH_TABLE_AUTO_WIDTH
+                else if (tok == SymbolViewTypeToken)
+                {
+                    isScratchPad = false;
+                    fieldToken = SymbolViewGridFieldToken;
+                }
+#endif
+                else
+                {
+                    return;
+                }
+
+                object dummy;
+                if (_patchedForms.TryGetValue(form, out dummy)) return;
+                _patchedForms.Add(form, _marker);
+
+                DataGridView grid = GetGridByToken(form, fieldToken);
+                if (grid == null || grid.IsDisposed) return;
+
+                GridLayoutState state = _gridStates.GetOrCreateValue(grid);
+                state.IsScratchPad = isScratchPad;
+#if PATCH_TABLE_AUTO_WIDTH
+                state.ApplyMinHeaderFloor = true;
+#endif
+
+                grid.DataSourceChanged += OnGridDataChanged;
+                grid.DataBindingComplete += OnGridDataBindingComplete;
+#if PATCH_TABLE_AUTO_WIDTH
+                grid.ColumnStateChanged += OnGridColumnStateChanged;
+                if (isScratchPad)
+                {
+                    HookHeaderDropdownCombos(grid);
+                    grid.ControlAdded += OnGridControlAdded;
+                }
+#endif
+                ApplyGridLayout(grid, false, isScratchPad);
+            }
+            catch { }
+        }
+
+        private static DataGridView GetGridByToken(Form form, int fieldToken)
+        {
+            try
+            {
+                FieldInfo gridField = form.GetType().Module.ResolveField(fieldToken);
+                return gridField != null ? gridField.GetValue(form) as DataGridView : null;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private static void OnGridDataChanged(object sender, EventArgs e)
+        {
+            DataGridView grid = sender as DataGridView;
+            if (grid != null && !grid.IsDisposed)
+            {
+                GridLayoutState state = _gridStates.GetOrCreateValue(grid);
+                ApplyGridLayout(grid, false, state.IsScratchPad);
+            }
+        }
+
+        private static void OnGridDataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            DataGridView grid = sender as DataGridView;
+            if (grid != null && !grid.IsDisposed)
+            {
+                GridLayoutState state = _gridStates.GetOrCreateValue(grid);
+                ApplyGridLayout(grid, false, state.IsScratchPad);
+            }
+        }
+
+#if PATCH_TABLE_AUTO_WIDTH
+        private static readonly ConditionalWeakTable<ComboBox, object> _hookedHeaderCombos =
+            new ConditionalWeakTable<ComboBox, object>();
+
+        private static void OnGridControlAdded(object sender, ControlEventArgs e)
+        {
+            DataGridView grid = sender as DataGridView;
+            ComboBox cb = e != null ? e.Control as ComboBox : null;
+            if (grid != null && !grid.IsDisposed && cb != null && !cb.IsDisposed)
+            {
+                HookSingleHeaderCombo(grid, cb);
+            }
+        }
+
+        private static void HookHeaderDropdownCombos(DataGridView grid)
+        {
+            if (grid == null || grid.IsDisposed) return;
+            try
+            {
+                Control.ControlCollection ctrls = grid.Controls;
+                for (int i = 0; i < ctrls.Count; i++)
+                {
+                    ComboBox cb = ctrls[i] as ComboBox;
+                    if (cb != null && !cb.IsDisposed) HookSingleHeaderCombo(grid, cb);
+                }
+            }
+            catch { }
+        }
+
+        private static void HookSingleHeaderCombo(DataGridView grid, ComboBox cb)
+        {
+            object dummy;
+            if (_hookedHeaderCombos.TryGetValue(cb, out dummy)) return;
+            _hookedHeaderCombos.Add(cb, _marker);
+            cb.DropDownClosed += (s, e) =>
+            {
+                try { ExpandHeadersOnly(grid); } catch { }
+            };
+        }
+
+        private static void ExpandHeadersOnly(DataGridView grid)
+        {
+            if (grid == null || grid.IsDisposed || grid.Columns.Count == 0) return;
+            GridLayoutState state = _gridStates.GetOrCreateValue(grid);
+            if (state.Applying) return;
+
+            state.Applying = true;
+            try
+            {
+                Font headerFont = (grid.ColumnHeadersDefaultCellStyle != null ? grid.ColumnHeadersDefaultCellStyle.Font : null)
+                    ?? grid.Font ?? Control.DefaultFont;
+                for (int i = 0; i < grid.Columns.Count; i++)
+                {
+                    DataGridViewColumn col = grid.Columns[i];
+                    if (string.IsNullOrEmpty(col.HeaderText)) continue;
+                    int headerPad = col.SortMode != DataGridViewColumnSortMode.NotSortable ? SortableHeaderPad : NonSortableHeaderPad;
+                    int hw = Math.Min(MaxColWidth, MeasureWidth(col.HeaderText, headerFont) + headerPad);
+                    if (hw > col.Width) col.Width = hw;
+                }
+            }
+            finally
+            {
+                state.Applying = false;
+            }
+        }
+
+        private static void OnGridColumnStateChanged(object sender, DataGridViewColumnStateChangedEventArgs e)
+        {
+            if (e == null || e.StateChanged != DataGridViewElementStates.Visible || e.Column == null || !e.Column.Visible)
+                return;
+            DataGridView grid = sender as DataGridView;
+            if (grid == null || grid.IsDisposed) return;
+            GridLayoutState state = _gridStates.GetOrCreateValue(grid);
+            if (state.Applying) return;
+            if (!state.ExpandedHiddenCols.Add(e.Column.Index)) return;
+            try
+            {
+                ExpandSingleColumn(grid, e.Column, state.ApplyMinHeaderFloor);
+            }
+            catch { }
+        }
+#endif
+
+        private static void ApplyGridLayout(DataGridView grid, bool forceResize, bool isScratchPad)
+        {
+#if PATCH_SCRATCHPAD_HIDE_PINGROUP
+            if (isScratchPad)
+            {
+                try { SyncPinGroupVisibility(grid); } catch { }
+            }
+#endif
+#if PATCH_TABLE_AUTO_WIDTH
+            try { AutoFitColumnWidths(grid, forceResize, true); } catch { }
+#endif
+        }
+#endif
+
+#if PATCH_SCRATCHPAD_HIDE_PINGROUP
+        public static void SyncPinGroupVisibility(DataGridView grid)
+        {
+            if (grid == null || grid.IsDisposed || grid.Columns.Count == 0) return;
+            AlignScratchPadTableColumns(grid);
+            DataGridViewColumn col0 = grid.Columns[0];
+            if (!string.Equals(col0.DataPropertyName, PinGroupPropertyName, StringComparison.OrdinalIgnoreCase))
+                return;
+
+            bool shouldShow = false;
+            DataTable dt = grid.DataSource as DataTable;
+            if (dt != null && dt.Columns.Contains(PinGroupPropertyName))
+            {
+                DataColumn pgCol = dt.Columns[PinGroupPropertyName];
+                DataRowCollection rows = dt.Rows;
+                for (int r = 0; r < rows.Count; r++)
+                {
+                    object val = rows[r][pgCol];
+                    if (val != null && val != DBNull.Value && !string.IsNullOrWhiteSpace(val.ToString()))
+                    {
+                        shouldShow = true;
+                        break;
+                    }
+                }
+            }
+
+            if (col0.Visible == shouldShow) return;
+
+            if (!shouldShow && grid.CurrentCell != null && grid.CurrentCell.ColumnIndex == 0)
+            {
+                int rowIdx = grid.CurrentCell.RowIndex;
+                int targetCol = -1;
+                for (int c = 1; c < grid.Columns.Count; c++)
+                {
+                    if (grid.Columns[c].Visible)
+                    {
+                        targetCol = c;
+                        break;
+                    }
+                }
+                try
+                {
+                    if (targetCol >= 0 && rowIdx >= 0 && rowIdx < grid.Rows.Count)
+                        grid.CurrentCell = grid.Rows[rowIdx].Cells[targetCol];
+                    else
+                        grid.CurrentCell = null;
+                }
+                catch { }
+            }
+
+            col0.Visible = shouldShow;
+        }
+#endif
+
+#if PATCH_TABLE_AUTO_WIDTH
+        private const string MinHeaderFloorSample = "Pin Group";
+        private const int NonSortableHeaderPad = 12;
+        private const int SortableHeaderPad = 24;
+        private const int CellPad = 10;
+        private const int NativePad = 2;
+        private const int MaxColWidth = 300;
+
+        private static int MeasureWidth(string text, Font font)
+        {
+            if (string.IsNullOrEmpty(text)) return 0;
+            return TextRenderer.MeasureText(
+                text,
+                font,
+                new Size(int.MaxValue, int.MaxValue),
+                TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine).Width;
+        }
+
+        private static int GetEffectiveRowCount(DataGridView grid, DataTable dt)
+        {
+            if (dt != null) return dt.Rows.Count;
+            return grid.AllowUserToAddRows ? Math.Max(0, grid.Rows.Count - 1) : grid.Rows.Count;
+        }
+
+        private static void ExpandSingleColumn(DataGridView grid, DataGridViewColumn col, bool applyMinHeaderFloor)
+        {
+            if (grid == null || grid.IsDisposed || col == null) return;
+            GridLayoutState state = _gridStates.GetOrCreateValue(grid);
+            if (state.Applying) return;
+
+            state.Applying = true;
+            try
+            {
+                DataTable dt = grid.DataSource as DataTable;
+                int rowCount = GetEffectiveRowCount(grid, dt);
+                int sampleRows = Math.Min(rowCount, 200);
+                Font headerFont = (grid.ColumnHeadersDefaultCellStyle != null ? grid.ColumnHeadersDefaultCellStyle.Font : null)
+                    ?? grid.Font ?? Control.DefaultFont;
+                Font cellFont = (grid.DefaultCellStyle != null ? grid.DefaultCellStyle.Font : null)
+                    ?? grid.Font ?? Control.DefaultFont;
+                int minHeaderW = applyMinHeaderFloor
+                    ? MeasureWidth(MinHeaderFloorSample, headerFont) + NonSortableHeaderPad
+                    : 0;
+                ComputeAndExpandColumnWidth(grid, col, dt, rowCount, sampleRows, headerFont, cellFont, minHeaderW);
+            }
+            finally
+            {
+                state.Applying = false;
+            }
+        }
+
+        private static void ComputeAndExpandColumnWidth(
+            DataGridView grid,
+            DataGridViewColumn col,
+            DataTable dt,
+            int rowCount,
+            int sampleRows,
+            Font headerFont,
+            Font cellFont,
+            int minHeaderWidth)
+        {
+            col.Resizable = DataGridViewTriState.True;
+
+            int headerPad = col.SortMode != DataGridViewColumnSortMode.NotSortable ? SortableHeaderPad : NonSortableHeaderPad;
+            int desired = minHeaderWidth;
+
+            if (!string.IsNullOrEmpty(col.HeaderText))
+            {
+                int hw = MeasureWidth(col.HeaderText, headerFont) + headerPad;
+                if (hw > desired) desired = hw;
+            }
+
+            if (col.Visible && grid.IsHandleCreated)
+            {
+                try
+                {
+                    DataGridViewAutoSizeColumnMode mode = rowCount <= 300
+                        ? DataGridViewAutoSizeColumnMode.AllCells
+                        : DataGridViewAutoSizeColumnMode.DisplayedCells;
+                    int nativeW = col.GetPreferredWidth(mode, true);
+                    if (nativeW > 0)
+                    {
+                        int padded = nativeW + NativePad;
+                        if (padded > desired) desired = padded;
+                    }
+                }
+                catch { }
+            }
+
+            if (sampleRows > 0 && desired < MaxColWidth)
+            {
+                DataColumn dc = null;
+                if (dt != null)
+                {
+                    if (!string.IsNullOrEmpty(col.DataPropertyName))
+                    {
+                        if (dt.Columns.Contains(col.DataPropertyName))
+                            dc = dt.Columns[col.DataPropertyName];
+                    }
+                    else if (col.Index < dt.Columns.Count)
+                    {
+                        dc = dt.Columns[col.Index];
+                    }
+                }
+
+                for (int r = 0; r < sampleRows; r++)
+                {
+                    string s = null;
+                    if (dc != null)
+                    {
+                        object v = dt.Rows[r][dc];
+                        if (v != null && v != DBNull.Value) s = v.ToString();
+                    }
+                    else if (r < grid.Rows.Count)
+                    {
+                        DataGridViewRow row = grid.Rows[r];
+                        if (row.IsNewRow || col.Index >= row.Cells.Count) continue;
+                        object fv = row.Cells[col.Index].FormattedValue;
+                        if (fv != null && fv != DBNull.Value) s = fv.ToString();
+                    }
+
+                    if (string.IsNullOrEmpty(s)) continue;
+                    int nl = s.IndexOfAny(new char[] { '\r', '\n' });
+                    if (nl >= 0) s = s.Substring(0, nl);
+                    if (s.Length > 80) s = s.Substring(0, 80);
+                    int w = MeasureWidth(s, cellFont) + CellPad;
+                    if (w > desired)
+                    {
+                        desired = w;
+                        if (desired >= MaxColWidth)
+                        {
+                            desired = MaxColWidth;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            int clamped = Math.Min(MaxColWidth, desired);
+            int finalW = Math.Max(col.Width, clamped);
+            if (col.Width != finalW) col.Width = finalW;
+        }
+
+        public static void AutoFitColumnWidths(DataGridView grid, bool force = false, bool applyMinHeaderFloor = true)
+        {
+            if (grid == null || grid.IsDisposed || grid.Columns.Count == 0) return;
+            GridLayoutState state = _gridStates.GetOrCreateValue(grid);
+            if (state.Applying) return;
+
+            DataTable dt = grid.DataSource as DataTable;
+            int rowCount = GetEffectiveRowCount(grid, dt);
+            bool needSize = force
+                || !state.HasSizedOnce
+                || !ReferenceEquals(state.LastSizedDataSource, grid.DataSource)
+                || (state.LastSizedRowCount == 0 && rowCount > 0);
+            if (!needSize) return;
+
+            state.Applying = true;
+            try
+            {
+                state.HasSizedOnce = true;
+                state.LastSizedDataSource = grid.DataSource;
+                state.LastSizedRowCount = rowCount;
+
+                Font headerFont = (grid.ColumnHeadersDefaultCellStyle != null ? grid.ColumnHeadersDefaultCellStyle.Font : null)
+                    ?? grid.Font ?? Control.DefaultFont;
+                Font cellFont = (grid.DefaultCellStyle != null ? grid.DefaultCellStyle.Font : null)
+                    ?? grid.Font ?? Control.DefaultFont;
+
+                int minHeaderW = applyMinHeaderFloor
+                    ? MeasureWidth(MinHeaderFloorSample, headerFont) + NonSortableHeaderPad
+                    : 0;
+                int sampleRows = Math.Min(rowCount, 200);
+
+                for (int i = 0; i < grid.Columns.Count; i++)
+                {
+                    DataGridViewColumn col = grid.Columns[i];
+                    ComputeAndExpandColumnWidth(grid, col, dt, rowCount, sampleRows, headerFont, cellFont, minHeaderW);
+                    if (col.Visible) state.ExpandedHiddenCols.Add(col.Index);
+                }
+            }
+            finally
+            {
+                state.Applying = false;
+            }
+        }
+#endif
+
+#if PATCH_SCRATCHPAD_DELETE_COL
         public static void PatchToolStrip(ToolStrip strip)
         {
             if (strip == null || strip.IsDisposed) return;
@@ -2526,28 +3183,123 @@ namespace Builder.PDF.Core
             catch { }
         }
 
+        private static void UpdateNegateProperties(DataTable dt, int delCol, bool clearAll, bool onlyDropKey)
+        {
+            for (int k = 0; k < NegatePropKeys.Length; k++)
+            {
+                string key = NegatePropKeys[k];
+                Dictionary<int, List<int>> neg = dt.ExtendedProperties[key] as Dictionary<int, List<int>>;
+                if (neg == null) continue;
+                if (clearAll)
+                {
+                    dt.ExtendedProperties[key] = new Dictionary<int, List<int>>();
+                }
+                else
+                {
+                    Dictionary<int, List<int>> updated = new Dictionary<int, List<int>>();
+                    foreach (KeyValuePair<int, List<int>> kv in neg)
+                    {
+                        if (kv.Key == delCol) continue;
+                        if (onlyDropKey || kv.Key < delCol) updated[kv.Key] = kv.Value;
+                        else updated[kv.Key - 1] = kv.Value;
+                    }
+                    dt.ExtendedProperties[key] = updated;
+                }
+            }
+        }
+
+        private static void ClearGridColumnForeColor(DataGridView grid, int gridColIdx)
+        {
+            if (gridColIdx < 0 || gridColIdx >= grid.Columns.Count) return;
+            for (int r = 0; r < grid.Rows.Count; r++)
+            {
+                DataGridViewRow row = grid.Rows[r];
+                if (row.IsNewRow || gridColIdx >= row.Cells.Count) continue;
+                DataGridViewCell cell = row.Cells[gridColIdx];
+                if (cell.HasStyle) cell.Style.ForeColor = Color.Empty;
+            }
+        }
+
+        private static Dictionary<int, Color> SnapshotGridForeColors(DataGridView grid, int[] gridColByDt, int delCol, int colCount, bool onlyDropDelCol)
+        {
+            Dictionary<int, Color> map = null;
+            for (int r = 0; r < grid.Rows.Count; r++)
+            {
+                DataGridViewRow row = grid.Rows[r];
+                if (row.IsNewRow) continue;
+                for (int c = 0; c < colCount; c++)
+                {
+                    if (c == delCol) continue;
+                    int srcG = gridColByDt[c];
+                    if (srcG < 0 || srcG >= row.Cells.Count) continue;
+                    DataGridViewCell cell = row.Cells[srcG];
+                    if (!cell.HasStyle) continue;
+                    Color fc = cell.Style.ForeColor;
+                    if (fc.IsEmpty) continue;
+                    int dstDt = (onlyDropDelCol || c < delCol) ? c : c - 1;
+                    int dstG = gridColByDt[dstDt];
+                    if (dstG < 0) continue;
+                    if (map == null) map = new Dictionary<int, Color>();
+                    map[(r << 16) ^ dstG] = fc;
+                }
+            }
+            return map;
+        }
+
+        private static void RestoreGridForeColors(DataGridView grid, Dictionary<int, Color> map)
+        {
+            for (int r = 0; r < grid.Rows.Count; r++)
+            {
+                DataGridViewRow row = grid.Rows[r];
+                if (row.IsNewRow) continue;
+                for (int g = 0; g < row.Cells.Count; g++)
+                {
+                    Color fc;
+                    if (map != null && map.TryGetValue((r << 16) ^ g, out fc))
+                    {
+                        row.Cells[g].Style.ForeColor = fc;
+                    }
+                    else if (row.Cells[g].HasStyle)
+                    {
+                        row.Cells[g].Style.ForeColor = Color.Empty;
+                    }
+                }
+            }
+        }
+
         public static bool DeleteSelectedColumns(DataGridView grid)
         {
             if (grid == null || grid.IsDisposed || grid.ReadOnly || grid.SelectedCells.Count == 0)
                 return false;
 
+#if PATCH_SCRATCHPAD_HIDE_PINGROUP
+            AlignScratchPadTableColumns(grid);
+#endif
+
             DataTable dt = grid.DataSource as DataTable;
             if (dt == null || dt.Columns.Count == 0)
                 return false;
 
-            HashSet<int> uniqueCols = new HashSet<int>();
+            HashSet<int> uniqueDtCols = new HashSet<int>();
             DataGridViewSelectedCellCollection cells = grid.SelectedCells;
             for (int i = 0; i < cells.Count; i++)
             {
                 int colIdx = cells[i].ColumnIndex;
-                if (colIdx >= 0 && colIdx < dt.Columns.Count)
+                if (colIdx < 0 || colIdx >= grid.Columns.Count) continue;
+                string prop = grid.Columns[colIdx].DataPropertyName;
+                if (!string.IsNullOrEmpty(prop))
                 {
-                    uniqueCols.Add(colIdx);
+                    int dtIdx = dt.Columns.IndexOf(prop);
+                    if (dtIdx >= 0) uniqueDtCols.Add(dtIdx);
+                }
+                else if (colIdx < dt.Columns.Count)
+                {
+                    uniqueDtCols.Add(colIdx);
                 }
             }
-            if (uniqueCols.Count == 0) return false;
+            if (uniqueDtCols.Count == 0) return false;
 
-            List<int> colsToDelete = new List<int>(uniqueCols);
+            List<int> colsToDelete = new List<int>(uniqueDtCols);
             colsToDelete.Sort((a, b) => b.CompareTo(a));
 
             try { grid.EndEdit(); } catch { }
@@ -2558,21 +3310,43 @@ namespace Builder.PDF.Core
                 int colCount = dt.Columns.Count;
                 if (delCol >= colCount) continue;
 
+                // Map each DataTable column ordinal to its current grid column index (handles missing PDF_PinGroup)
+                int[] gridColByDt = new int[colCount];
+                for (int i = 0; i < colCount; i++) gridColByDt[i] = -1;
+                for (int g = 0; g < grid.Columns.Count; g++)
+                {
+                    string prop = grid.Columns[g].DataPropertyName;
+                    int dtIdx = !string.IsNullOrEmpty(prop) ? dt.Columns.IndexOf(prop) : (g < colCount ? g : -1);
+                    if (dtIdx >= 0 && dtIdx < colCount) gridColByDt[dtIdx] = g;
+                }
+
+                if (delCol == 0 && string.Equals(dt.Columns[0].ColumnName, PinGroupPropertyName, StringComparison.OrdinalIgnoreCase))
+                {
+                    for (int r = 0; r < dt.Rows.Count; r++)
+                    {
+                        dt.Rows[r][0] = string.Empty;
+                    }
+                    ClearGridColumnForeColor(grid, gridColByDt[0]);
+                    UpdateNegateProperties(dt, 0, false, true);
+#if PATCH_SCRATCHPAD_HIDE_PINGROUP
+                    try { SyncPinGroupVisibility(grid); } catch { }
+#endif
+                    continue;
+                }
+
                 if (colCount == 1)
                 {
                     for (int r = 0; r < dt.Rows.Count; r++)
                     {
                         dt.Rows[r][0] = string.Empty;
                     }
-                    if (grid.Columns.Count > 0)
+                    int soleG = gridColByDt[0] >= 0 ? gridColByDt[0] : 0;
+                    if (soleG < grid.Columns.Count)
                     {
-                        grid.Columns[0].HeaderText = "-Select-";
+                        grid.Columns[soleG].HeaderText = "-Select-";
+                        ClearGridColumnForeColor(grid, soleG);
                     }
-                    Dictionary<int, List<int>> negOnly = dt.ExtendedProperties["CELLS_TO_NEGATE"] as Dictionary<int, List<int>>;
-                    if (negOnly != null)
-                    {
-                        dt.ExtendedProperties["CELLS_TO_NEGATE"] = new Dictionary<int, List<int>>();
-                    }
+                    UpdateNegateProperties(dt, 0, true, false);
                 }
                 else
                 {
@@ -2582,6 +3356,8 @@ namespace Builder.PDF.Core
                         headers[i] = grid.Columns[i].HeaderText;
                     }
 
+                    Dictionary<int, Color> savedColors = SnapshotGridForeColors(grid, gridColByDt, delCol, colCount, false);
+
                     for (int c = delCol; c < colCount - 1; c++)
                     {
                         for (int r = 0; r < dt.Rows.Count; r++)
@@ -2590,32 +3366,35 @@ namespace Builder.PDF.Core
                         }
                     }
 
-                    Dictionary<int, List<int>> neg = dt.ExtendedProperties["CELLS_TO_NEGATE"] as Dictionary<int, List<int>>;
-                    if (neg != null)
-                    {
-                        Dictionary<int, List<int>> updated = new Dictionary<int, List<int>>();
-                        foreach (KeyValuePair<int, List<int>> kv in neg)
-                        {
-                            if (kv.Key < delCol) updated[kv.Key] = kv.Value;
-                            else if (kv.Key > delCol) updated[kv.Key - 1] = kv.Value;
-                        }
-                        dt.ExtendedProperties["CELLS_TO_NEGATE"] = updated;
-                    }
+                    UpdateNegateProperties(dt, delCol, false, false);
 
-                    dt.Columns.RemoveAt(colCount - 1);
-
-                    int limit = Math.Min(grid.Columns.Count, colCount - 1);
-                    for (int c = 0; c < limit; c++)
+                    if (!grid.AutoGenerateColumns)
                     {
-                        if (c < delCol && c < headers.Length)
+                        for (int r = 0; r < dt.Rows.Count; r++)
                         {
-                            grid.Columns[c].HeaderText = headers[c];
-                        }
-                        else if (c >= delCol && c + 1 < headers.Length)
-                        {
-                            grid.Columns[c].HeaderText = headers[c + 1];
+                            dt.Rows[r][colCount - 1] = string.Empty;
                         }
                     }
+                    else
+                    {
+                        dt.Columns.RemoveAt(colCount - 1);
+                    }
+
+                    for (int c = delCol; c < colCount - 1; c++)
+                    {
+                        int dstG = gridColByDt[c];
+                        int srcG = gridColByDt[c + 1];
+                        if (dstG >= 0 && dstG < grid.Columns.Count && srcG >= 0 && srcG < headers.Length)
+                        {
+                            grid.Columns[dstG].HeaderText = headers[srcG];
+                        }
+                    }
+                    int lastG = gridColByDt[colCount - 1];
+                    if (lastG >= 0 && lastG < grid.Columns.Count)
+                    {
+                        grid.Columns[lastG].HeaderText = "-Select-";
+                    }
+                    RestoreGridForeColors(grid, savedColors);
                 }
             }
 
@@ -2623,8 +3402,11 @@ namespace Builder.PDF.Core
             grid.Refresh();
             return true;
         }
+#endif
     }
+#endif
 
+#if PATCH_FOOTPRINT_LAYOUT
     public static class FootprintLayoutPatch
     {
         private const int FootprintViewTypeToken = 0x02000285;
@@ -2786,7 +3568,9 @@ namespace Builder.PDF.Core
             }
         }
     }
+#endif
 
+#if PATCH_CANVAS_DOUBLE_BUFFER
     public static class CanvasDoubleBufferPatch
     {
         private static readonly PropertyInfo _eventsProp =
@@ -3098,4 +3882,550 @@ namespace Builder.PDF.Core
             return true;
         }
     }
+#endif
+
+#if PATCH_LOCALIZATION
+    public static class LocalizationPatch
+    {
+        private static bool _enabled;
+        private static bool _dumpMissing;
+        private static Dictionary<string, string> _map = new Dictionary<string, string>(StringComparer.Ordinal);
+        private static Dictionary<string, string> _mapNoAmp = new Dictionary<string, string>(StringComparer.Ordinal);
+        private static readonly ConditionalWeakTable<Control, object> _hookedControls =
+            new ConditionalWeakTable<Control, object>();
+        private static readonly ConditionalWeakTable<ToolStripItem, object> _hookedItems =
+            new ConditionalWeakTable<ToolStripItem, object>();
+        private static readonly HashSet<object> _inProgress = new HashSet<object>();
+        private static readonly HashSet<string> _missing = new HashSet<string>(StringComparer.Ordinal);
+        private static bool _missingDirty;
+        private static long _lastFlushTicks;
+        private static string _dictDir;
+        private static readonly object _marker = new object();
+
+        public static bool IsEnabled => _enabled;
+
+        public static void Initialize()
+        {
+            try
+            {
+                string cand = Path.Combine(AppContext.BaseDirectory ?? "", "zh-CN.po");
+                if (!File.Exists(cand))
+                {
+                    string asmDir = Path.GetDirectoryName(typeof(LocalizationPatch).Assembly.Location) ?? "";
+                    cand = Path.Combine(asmDir, "zh-CN.po");
+                }
+                if (File.Exists(cand))
+                {
+                    LoadFromPoFile(cand);
+                }
+            }
+            catch { }
+        }
+
+        public static bool LoadFromPoFile(string path)
+        {
+            _map = new Dictionary<string, string>(StringComparer.Ordinal);
+            _mapNoAmp = new Dictionary<string, string>(StringComparer.Ordinal);
+            _missing.Clear();
+            _missingDirty = false;
+            _enabled = false;
+            _dumpMissing = false;
+            _dictDir = null;
+
+            if (string.IsNullOrEmpty(path) || !File.Exists(path)) return false;
+
+            string[] lines = File.ReadAllLines(path, Encoding.UTF8);
+            bool sawHeader = false;
+            bool isFuzzy = false;
+            bool hasContext = false;
+            StringBuilder curId = new StringBuilder();
+            StringBuilder curStr = new StringBuilder();
+            int mode = 0; // 0=none, 1=msgid, 2=msgstr, 3=other (msgctxt/plural)
+            bool hasId = false;
+
+            void Commit()
+            {
+                if (!hasId)
+                {
+                    isFuzzy = false;
+                    hasContext = false;
+                    curId.Clear();
+                    curStr.Clear();
+                    mode = 0;
+                    return;
+                }
+
+                string id = curId.ToString();
+                string val = curStr.ToString();
+                if (id.Length == 0 && val.Length > 0 && !hasContext)
+                {
+                    sawHeader = true;
+                    _enabled = true;
+                    _dumpMissing = false;
+                    string[] hLines = val.Split(new char[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+                    for (int h = 0; h < hLines.Length; h++)
+                    {
+                        string hl = hLines[h].Trim();
+                        if (string.Equals(hl, "X-OLB-Enabled: false", StringComparison.OrdinalIgnoreCase))
+                        {
+                            _enabled = false;
+                        }
+                        else if (string.Equals(hl, "X-OLB-Dump-Missing: true", StringComparison.OrdinalIgnoreCase))
+                        {
+                            _dumpMissing = true;
+                        }
+                    }
+                }
+                else if (!isFuzzy && !hasContext && id.Length > 0 && val.Length > 0 && val != id)
+                {
+                    _map[id] = val;
+                    if (id.IndexOf('&') >= 0)
+                    {
+                        string noAmp = id.Replace("&", "");
+                        if (noAmp.Length > 0 && !_mapNoAmp.ContainsKey(noAmp))
+                        {
+                            _mapNoAmp[noAmp] = val;
+                        }
+                    }
+                }
+
+                isFuzzy = false;
+                hasContext = false;
+                hasId = false;
+                curId.Clear();
+                curStr.Clear();
+                mode = 0;
+            }
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string rawLine = lines[i];
+                if (i == 0 && rawLine.Length > 0 && rawLine[0] == '\uFEFF')
+                {
+                    rawLine = rawLine.Substring(1);
+                }
+                string line = rawLine.Trim();
+                if (line.Length == 0)
+                {
+                    Commit();
+                    continue;
+                }
+                if (line[0] == '#')
+                {
+                    if (line.StartsWith("#,") && line.IndexOf("fuzzy", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        isFuzzy = true;
+                    }
+                    continue;
+                }
+                if (line.StartsWith("msgctxt ", StringComparison.Ordinal) || line.StartsWith("msgctxt\"", StringComparison.Ordinal))
+                {
+                    if (mode == 2) Commit();
+                    hasContext = true;
+                    mode = 3;
+                    continue;
+                }
+                if (line.StartsWith("msgid_plural ", StringComparison.Ordinal) || line.StartsWith("msgid_plural\"", StringComparison.Ordinal))
+                {
+                    mode = 3;
+                    continue;
+                }
+                if (line.StartsWith("msgid ", StringComparison.Ordinal) || line.StartsWith("msgid\"", StringComparison.Ordinal))
+                {
+                    if (mode == 2) Commit();
+                    hasId = true;
+                    curId.Clear();
+                    curId.Append(UnescapePoQuoted(line));
+                    mode = 1;
+                    continue;
+                }
+                if (line.StartsWith("msgstr[0]", StringComparison.Ordinal) ||
+                    line.StartsWith("msgstr ", StringComparison.Ordinal) ||
+                    line.StartsWith("msgstr\"", StringComparison.Ordinal))
+                {
+                    curStr.Clear();
+                    curStr.Append(UnescapePoQuoted(line));
+                    mode = 2;
+                    continue;
+                }
+                if (line.StartsWith("msgstr[", StringComparison.Ordinal))
+                {
+                    mode = 3;
+                    continue;
+                }
+                if (line[0] == '"')
+                {
+                    string chunk = UnescapePoQuoted(line);
+                    if (mode == 1) curId.Append(chunk);
+                    else if (mode == 2) curStr.Append(chunk);
+                }
+            }
+            Commit();
+
+            if (!sawHeader && _map.Count > 0)
+            {
+                _enabled = true;
+            }
+            if (Environment.GetEnvironmentVariable("OLB_I18N") == "0")
+            {
+                _enabled = false;
+            }
+            if (Environment.GetEnvironmentVariable("OLB_I18N_DUMP") == "1")
+            {
+                _dumpMissing = true;
+            }
+
+            _dictDir = Path.GetDirectoryName(path);
+            return true;
+        }
+
+        private static string UnescapePoQuoted(string line)
+        {
+            int first = line.IndexOf('"');
+            int last = line.LastIndexOf('"');
+            if (first < 0 || last <= first) return "";
+            StringBuilder sb = new StringBuilder(last - first);
+            for (int i = first + 1; i < last; i++)
+            {
+                char c = line[i];
+                if (c == '\\' && i + 1 < last)
+                {
+                    char next = line[++i];
+                    switch (next)
+                    {
+                        case 'n': sb.Append('\n'); break;
+                        case 'r': sb.Append('\r'); break;
+                        case 't': sb.Append('\t'); break;
+                        case '"': sb.Append('"'); break;
+                        case '\\': sb.Append('\\'); break;
+                        default: sb.Append(next); break;
+                    }
+                }
+                else
+                {
+                    sb.Append(c);
+                }
+            }
+            return sb.ToString();
+        }
+
+        private static string EscapePoString(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return "";
+            StringBuilder sb = new StringBuilder(s.Length + 8);
+            for (int i = 0; i < s.Length; i++)
+            {
+                char c = s[i];
+                switch (c)
+                {
+                    case '\\': sb.Append("\\\\"); break;
+                    case '"': sb.Append("\\\""); break;
+                    case '\r': sb.Append("\\r"); break;
+                    case '\n': sb.Append("\\n"); break;
+                    case '\t': sb.Append("\\t"); break;
+                    default: sb.Append(c); break;
+                }
+            }
+            return sb.ToString();
+        }
+
+        public static string TranslateText(string raw, bool isFormTitle = false, bool recordMissing = true)
+        {
+            if (!_enabled && !_dumpMissing) return raw;
+            if (string.IsNullOrEmpty(raw)) return raw;
+
+            string hit;
+            if (_enabled && _map.TryGetValue(raw, out hit)) return hit;
+
+            if (_enabled && isFormTitle)
+            {
+                string updated = raw;
+                if (updated.EndsWith("]", StringComparison.Ordinal))
+                {
+                    int lb = updated.LastIndexOf('[');
+                    if (lb >= 0)
+                    {
+                        string bracketKey = updated.Substring(lb);
+                        string bracketVal;
+                        if (_map.TryGetValue(bracketKey, out bracketVal))
+                        {
+                            updated = updated.Substring(0, lb) + bracketVal;
+                        }
+                    }
+                }
+                string brandVal;
+                if (_map.TryGetValue(" - OrCAD Library Builder", out brandVal) &&
+                    updated.IndexOf(" - OrCAD Library Builder", StringComparison.Ordinal) >= 0)
+                {
+                    updated = updated.Replace(" - OrCAD Library Builder", brandVal);
+                }
+                if (updated != raw) return updated;
+            }
+
+            int start = 0;
+            while (start < raw.Length && raw[start] == ' ') start++;
+            int end = raw.Length;
+            while (end > start && raw[end - 1] == ' ') end--;
+            if (end <= start) return raw;
+
+            string lead = start > 0 ? raw.Substring(0, start) : "";
+            string core = (start == 0 && end == raw.Length) ? raw : raw.Substring(start, end - start);
+            string trail = end < raw.Length ? raw.Substring(end) : "";
+
+            if (_enabled)
+            {
+                if (_map.TryGetValue(core, out hit)) return lead + hit + trail;
+
+                string suffix = null;
+                string zhSuffix = null;
+                if (core.EndsWith("...", StringComparison.Ordinal) && core.Length > 3)
+                {
+                    suffix = "...";
+                    zhSuffix = "...";
+                }
+                else if (core.EndsWith(" :", StringComparison.Ordinal) && core.Length > 2)
+                {
+                    suffix = " :";
+                    zhSuffix = "：";
+                }
+                else if (core.EndsWith(":", StringComparison.Ordinal) && core.Length > 1)
+                {
+                    suffix = ":";
+                    zhSuffix = "：";
+                }
+
+                if (suffix != null)
+                {
+                    string baseText = core.Substring(0, core.Length - suffix.Length);
+                    if (_map.TryGetValue(baseText, out hit)) return lead + hit + zhSuffix + trail;
+                    if (baseText.IndexOf('&') >= 0 && _mapNoAmp.TryGetValue(baseText.Replace("&", ""), out hit))
+                    {
+                        return lead + hit + zhSuffix + trail;
+                    }
+                }
+
+                if (core.IndexOf('&') >= 0 && _mapNoAmp.TryGetValue(core.Replace("&", ""), out hit))
+                {
+                    return lead + hit + trail;
+                }
+            }
+
+            if (_dumpMissing && recordMissing && !isFormTitle && LooksTranslatable(core))
+            {
+                if (_missing.Add(core))
+                {
+                    _missingDirty = true;
+                }
+            }
+            return raw;
+        }
+
+        private static bool LooksTranslatable(string s)
+        {
+            if (s.Length < 2 || s.Length > 120) return false;
+            if (s.IndexOf(":\\", StringComparison.Ordinal) >= 0 ||
+                s.IndexOf("http://", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                s.IndexOf("https://", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return false;
+            }
+            bool hasAsciiLetter = false;
+            for (int i = 0; i < s.Length; i++)
+            {
+                char c = s[i];
+                if (c >= 0x4E00 && c <= 0x9FFF) return false;
+                if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) hasAsciiLetter = true;
+            }
+            return hasAsciiLetter;
+        }
+
+        private static bool ShouldTranslateControl(Control c)
+        {
+            // Strict whitelist: never touch TextBoxBase, ComboBox, ListBox, DataGridView, TreeView, ListView, etc.
+            return (c is Form) || (c is Label) || (c is LinkLabel) || (c is Button) ||
+                   (c is CheckBox) || (c is RadioButton) || (c is GroupBox) || (c is TabPage);
+        }
+
+        public static void TranslateControl(Control c)
+        {
+            if ((!_enabled && !_dumpMissing) || c == null || c.IsDisposed || !ShouldTranslateControl(c)) return;
+
+            object dummy;
+            if (!_hookedControls.TryGetValue(c, out dummy))
+            {
+                _hookedControls.Add(c, _marker);
+                try { c.TextChanged += OnControlTextChanged; } catch { }
+            }
+
+            if (!_inProgress.Add(c)) return;
+            try
+            {
+                string raw = c.Text;
+                if (!string.IsNullOrEmpty(raw))
+                {
+                    bool isForm = c is Form;
+                    string translated = TranslateText(raw, isForm, !isForm);
+                    if (translated != raw)
+                    {
+                        c.Text = translated;
+                    }
+                }
+            }
+            catch { }
+            finally
+            {
+                _inProgress.Remove(c);
+            }
+        }
+
+        private static void OnControlTextChanged(object sender, EventArgs e)
+        {
+            Control c = sender as Control;
+            if (c != null && !c.IsDisposed)
+            {
+                TranslateControl(c);
+            }
+        }
+
+        public static void TranslateToolStrip(ToolStrip strip)
+        {
+            if ((!_enabled && !_dumpMissing) || strip == null || strip.IsDisposed) return;
+            try
+            {
+                ToolStripItemCollection items = strip.Items;
+                for (int i = 0; i < items.Count; i++)
+                {
+                    TranslateToolStripItem(items[i]);
+                }
+            }
+            catch { }
+        }
+
+        public static void TranslateToolStripItem(ToolStripItem item)
+        {
+            if ((!_enabled && !_dumpMissing) || item == null || item.IsDisposed) return;
+            if ((item is ToolStripSeparator) || (item is ToolStripControlHost)) return;
+
+            object dummy;
+            if (!_hookedItems.TryGetValue(item, out dummy))
+            {
+                _hookedItems.Add(item, _marker);
+                try { item.TextChanged += OnToolStripItemTextChanged; } catch { }
+                ToolStripDropDownItem ddiHook = item as ToolStripDropDownItem;
+                if (ddiHook != null)
+                {
+                    try { ddiHook.DropDownOpening += OnDropDownOpening; } catch { }
+                }
+            }
+
+            if (_inProgress.Add(item))
+            {
+                try
+                {
+                    bool recordMissing = !(item is ToolStripStatusLabel);
+                    string rawText = item.Text;
+                    if (!string.IsNullOrEmpty(rawText))
+                    {
+                        string tText = TranslateText(rawText, false, recordMissing);
+                        if (tText != rawText) item.Text = tText;
+                    }
+                    string rawTip = item.ToolTipText;
+                    if (!string.IsNullOrEmpty(rawTip))
+                    {
+                        string tTip = TranslateText(rawTip, false, recordMissing);
+                        if (tTip != rawTip) item.ToolTipText = tTip;
+                    }
+                }
+                catch { }
+                finally
+                {
+                    _inProgress.Remove(item);
+                }
+            }
+
+            ToolStripDropDownItem ddi = item as ToolStripDropDownItem;
+            if (ddi != null)
+            {
+                try
+                {
+                    ToolStripItemCollection sub = ddi.DropDownItems;
+                    for (int i = 0; i < sub.Count; i++)
+                    {
+                        TranslateToolStripItem(sub[i]);
+                    }
+                }
+                catch { }
+            }
+        }
+
+        private static void OnToolStripItemTextChanged(object sender, EventArgs e)
+        {
+            ToolStripItem item = sender as ToolStripItem;
+            if (item != null && !item.IsDisposed)
+            {
+                TranslateToolStripItem(item);
+            }
+        }
+
+        private static void OnDropDownOpening(object sender, EventArgs e)
+        {
+            ToolStripDropDownItem ddi = sender as ToolStripDropDownItem;
+            if (ddi == null || ddi.IsDisposed) return;
+            try
+            {
+                ToolStripItemCollection sub = ddi.DropDownItems;
+                for (int i = 0; i < sub.Count; i++)
+                {
+                    TranslateToolStripItem(sub[i]);
+                }
+            }
+            catch { }
+        }
+
+        public static void FlushMissingIfDirty(bool force = false)
+        {
+            if (!_dumpMissing || !_missingDirty || _missing.Count == 0) return;
+            long now = Environment.TickCount64;
+            if (!force && now - _lastFlushTicks < 2000) return;
+            _lastFlushTicks = now;
+            _missingDirty = false;
+
+            try
+            {
+                List<string> sorted = new List<string>(_missing);
+                sorted.Sort(StringComparer.Ordinal);
+
+                StringBuilder sb = new StringBuilder(sorted.Count * 48 + 256);
+                sb.AppendLine("msgid \"\"");
+                sb.AppendLine("msgstr \"\"");
+                sb.AppendLine("\"Content-Type: text/plain; charset=UTF-8\\n\"");
+                sb.AppendLine("\"Language: zh_CN\\n\"");
+                sb.AppendLine();
+
+                for (int i = 0; i < sorted.Count; i++)
+                {
+                    sb.Append("msgid \"").Append(EscapePoString(sorted[i])).AppendLine("\"");
+                    sb.AppendLine("msgstr \"\"");
+                    sb.AppendLine();
+                }
+
+                string content = sb.ToString();
+                string primaryPath = Path.Combine(_dictDir ?? AppContext.BaseDirectory ?? "", "zh-CN.missing.po");
+                try
+                {
+                    File.WriteAllText(primaryPath, content, new UTF8Encoding(false));
+                }
+                catch
+                {
+                    string fallbackDir = Path.Combine(
+                        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                        "OrCAD_LibraryBuilder_Patch");
+                    Directory.CreateDirectory(fallbackDir);
+                    File.WriteAllText(Path.Combine(fallbackDir, "zh-CN.missing.po"), content, new UTF8Encoding(false));
+                }
+            }
+            catch { }
+        }
+    }
+#endif
 }
